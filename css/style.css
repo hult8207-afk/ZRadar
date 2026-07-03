@@ -1,0 +1,71 @@
+/* ===========================
+   ZRadar Build 001
+   Global Styles
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef2f5;
+    color: #1f2937;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+input {
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #d6dce5;
+    outline: none;
+}
+
+input:focus {
+    border-color: #1b5fa7;
+}
+
+main,
+.news {
+    max-width: 1500px;
+    margin: auto;
+}
+
+.left-panel,
+.map-panel,
+.right-panel,
+.news,
+footer {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+footer {
+    margin: 25px;
+    padding: 18px;
+    text-align: center;
+    color: #777;
+}

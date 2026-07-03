@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZRadar - Koll på Jämtland</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/ticker.css">
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo-area">
+
+<img src="images/z.png">
+
+<div class="title">
+
+<h1>ZRadar</h1>
+<span>Koll på Jämtland</span>
+
+</div>
+
+</div>
+
+<div class="header-right">
+
+<input type="text" placeholder="Sök...">
+
+<div class="weather">
+☀️ 19°
+</div>
+
+<div id="clock">
+--:--
+</div>
+
+</div>
+
+</header>
+
+<nav>
+
+<a href="#">🏠 Hem</a>
+<a href="#">🚨 Händelser</a>
+<a href="#">🗺️ Karta</a>
+<a href="#">🌦️ Väder</a>
+<a href="#">🚗 Trafik</a>
+<a href="#">🎉 Evenemang</a>
+<a href="#">🏛️ Kommuner</a>
+
+</nav>
+
+<section class="ticker">
+
+<span>
+🚨 Trafikolycka E14 • 🌧 Gul varning • 🚓 Polisrapport uppdaterad
+</span>
+
+</section>
+
+<main>
+
+<aside class="left-panel">
+
+<h2>Senaste händelser</h2>
+
+<div id="police-feed">
+Laddar...
+</div>
+
+</aside>
+
+<section class="map-panel">
+
+<div id="map"></div>
+
+</section>
+
+<aside class="right-panel">
+
+<h2>Just nu</h2>
+
+</aside>
+
+</main>
+
+<section class="news">
+
+<h2>Nyheter från webben</h2>
+
+</section>
+
+<footer>
+
+ZRadar © 2026
+
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
