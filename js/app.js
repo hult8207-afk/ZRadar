@@ -1,107 +1,334 @@
-// ---------------------
+// =========================
 // CLOCK
-// ---------------------
+// =========================
 
-function updateClock(){
+function updateClock() {
 
-const now=new Date();
+    const now = new Date();
 
-document.getElementById("clock").textContent=
-now.toLocaleTimeString("sv-SE",{
-
-hour:"2-digit",
-minute:"2-digit"
-
-});
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("sv-SE", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
 
 }
 
 updateClock();
+setInterval(updateClock, 1000);
 
-setInterval(updateClock,1000);
 
+// =========================
+// WEATHER
+// =========================
 
-// ---------------------
-// MAP
-// ---------------------
+async function loadWeather() {
 
-const map=L.map('map').setView([63.1767,14.6361],8);
+    try {
 
-L.tileLayer(
+        const location =
+            localStorage.getItem("weatherLocation") || "ostersund";
 
-'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        const response = await fetch(
+            "api/current_weather.php?location=" + location
+        );
 
-{
+        const weather = await response.json();
 
-attribution:'© OpenStreetMap contributors'
+        document.getElementById("weather-summary").innerHTML = `
+            <span style="font-size:20px">${weather.current.emoji}</span>
+            <span style="margin-left:6px;font-weight:600;">
+                ${weather.current.temperature}&deg;
+            </span>
+            <span style="margin-left:10px;font-size:13px;color:#666;">
+                ${weather.location} ▼
+            </span>
+        `;
+
+        let forecast = "";
+
+        weather.forecast.forEach(hour => {
+
+            forecast += `
+
+                <div class="weather-hour">
+
+                    <span>${hour.time}</span>
+
+                    <span>${hour.emoji}</span>
+
+                    <span>${hour.temperature}&deg;</span>
+
+                </div>
+
+            `;
+
+        });
+
+        document.getElementById("weather-popup").innerHTML = `
+
+            <div class="weather-title">
+
+                ${weather.location}
+
+            </div>
+
+            <div class="weather-big">
+
+                ${weather.current.emoji}
+                ${weather.current.temperature}&deg;
+
+            </div>
+
+            <div class="weather-details">
+
+                <div>
+
+                    <span>💨 Vind</span>
+
+                    <span>${weather.current.wind} m/s</span>
+
+                </div>
+
+                <div>
+
+                    <span>💧 Luftfuktighet</span>
+
+                    <span>${weather.current.humidity}%</span>
+
+                </div>
+
+                <div>
+
+                    <span>☔ Regnrisk</span>
+
+                    <span>${weather.current.precipitation_probability}%</span>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            ${forecast}
+
+            <hr>
+
+            <div class="weather-footer">
+
+                <div>Byt ort...</div>
+
+                <small>
+
+                    Källa: SMHI
+
+                    <br>
+
+                    Uppdaterad ${weather.updated}
+
+                </small>
+
+            </div>
+
+        `;
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
 
 }
 
+loadWeather();
+
+function showLayer(name){
+
+    if(!map.hasLayer(layers[name]))
+        map.addLayer(layers[name]);
+
+}
+
+function hideLayer(name){
+
+    if(map.hasLayer(layers[name]))
+        map.removeLayer(layers[name]);
+
+}
+
+function toggleLayer(name){
+
+    if(map.hasLayer(layers[name])){
+
+        map.removeLayer(layers[name]);
+
+    }else{
+
+        map.addLayer(layers[name]);
+
+    }
+
+}
+
+// =========================
+// MAP LAYERS
+// =========================
+
+const layers = {
+
+    busStops: L.layerGroup(),
+
+    police: L.layerGroup(),
+
+    weather: L.layerGroup(),
+
+    traffic: L.layerGroup(),
+
+    news: L.layerGroup()
+
+};
+
+// =========================
+// MAP
+// =========================
+
+const map = L.map("map").setView([63.1767, 14.6361], 8);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution: "© OpenStreetMap contributors"
+    }
 ).addTo(map);
 
-L.marker([63.1767,14.6361])
-
+L.marker([63.1767, 14.6361])
 .addTo(map)
+.bindPopup("<b>Östersund</b><br>ZRadar starts here.");
 
-.bindPopup("<b>Östersund</b><br>ZRadar starts here.")
+// =========================
+// TRANSPORT - BUS STOPS
+// =========================
 
-.openPopup();
+async function loadBusStops() {
 
+    try {
 
-// ---------------------
-// POLICE FEED
-// ---------------------
+        const response = await fetch("data/netex/generated/stops.json");
 
-async function loadPolice(){
+        const stops = await response.json();
 
-const response=await fetch("api/police.php");
+        console.log("Loaded", stops.length, "bus stops");
 
-const data=await response.json();
+       layers.busStops.addTo(map);
 
-const container=document.getElementById("police-feed");
+        stops.forEach(stop => {
 
-container.innerHTML="";
+            L.circleMarker(
+                [stop.lat, stop.lon],
+                {
+                    radius: 3,
+                    color: "#0057b8",
+                    fillColor: "#0099ff",
+                    fillOpacity: 0.9,
+                    weight: 1
+                }
+            )
+            .bindPopup(`
+                <b>🚌 ${stop.name}</b><br>
+                ${stop.mode}
+            `)
+            .addTo(layers.busStops);
 
-data.slice(0,8).forEach(item=>{
+        });
 
-container.innerHTML+=`
+    }
 
-<div class="police-item"
-onclick="window.open('${item.url}','_blank')">
+    catch(error){
 
-<div class="police-title">
+        console.error("Could not load bus stops", error);
 
-🚓 ${item.title}
+    }
 
-</div>
+}
 
-<div class="police-location">
+loadBusStops();
+// =========================
+// POLICE
+// =========================
 
-📍 ${item.municipality}
+async function loadPolice() {
 
-</div>
+    try {
 
-<div class="police-time">
+        const response = await fetch("api/police.php");
 
-📅 ${item.date}
+        const data = await response.json();
 
-&nbsp;&nbsp;
+        const container = document.getElementById("police-feed");
 
-🕒 ${item.time}
+        container.innerHTML = "";
 
-</div>
+        data.slice(0,5).forEach(item => {
 
-<div style="font-size:12px;color:#005293;margin-top:6px;">
+            container.innerHTML += `
 
-Källa: Polisen ↗
+                <div class="police-item"
+                     onclick="window.open('${item.url}','_blank')">
 
-</div>
+                    <div class="police-title">
 
-</div>
+                        🚓 ${item.title}
 
-`;
+                    </div>
 
-});
+                    <div class="police-meta">
+
+                        ${item.municipality}
+                        &nbsp;&nbsp;•&nbsp;&nbsp;
+                        ${item.date}
+                        &nbsp;
+                        ${item.time}
+
+                    </div>
+
+                    <div class="police-source">
+
+                        Polisen ↗
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+        container.innerHTML += `
+
+            <div class="show-more">
+
+                <a href="#">
+
+                    Visa alla händelser →
+
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+    catch(error){
+
+        document.getElementById("police-feed").innerHTML =
+            "Kunde inte läsa polisens RSS-flöde.";
+
+        console.error(error);
+
+    }
 
 }
 

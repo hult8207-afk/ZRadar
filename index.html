@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/ticker.css">
+<link rel="stylesheet" href="css/map.css">
 
-<link
-rel="stylesheet"
+<link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
 </head>
@@ -23,90 +23,130 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
 <header>
 
-<div class="logo-area">
+    <div class="logo-area">
 
-<img src="images/z.png">
+        <img src="images/z.png" alt="ZRadar">
 
-<div class="title">
+        <div class="title">
 
-<h1>ZRadar</h1>
-<span>Koll på Jämtland</span>
+            <h1>ZRadar</h1>
 
-</div>
+            <span>Koll på Jämtland</span>
 
-</div>
+        </div>
 
-<div class="header-right">
+    </div>
 
-<input type="text" placeholder="Sök...">
+    <div class="header-right">
 
-<div class="weather">
-☀️ 19°
-</div>
+        <input
+            type="text"
+            placeholder="Sök...">
 
-<div id="clock">
---:--
-</div>
+        <div class="weather" id="weather">
 
-</div>
+            <div id="weather-summary">
+
+                Laddar...
+
+            </div>
+
+            <div id="weather-popup"></div>
+
+        </div>
+
+        <div id="clock">
+
+            --:--
+
+        </div>
+
+    </div>
 
 </header>
 
-<nav>
 
-<a href="#">🏠 Hem</a>
-<a href="#">🚨 Händelser</a>
-<a href="#">🗺️ Karta</a>
-<a href="#">🌦️ Väder</a>
-<a href="#">🚗 Trafik</a>
-<a href="#">🎉 Evenemang</a>
-<a href="#">🏛️ Kommuner</a>
+<nav class="main-nav">
+
+    <a href="#" class="active">Hem</a>
+
+    <a href="#">Händelser</a>
+
+    <a href="#">Karta</a>
+
+    <a href="#">Väder</a>
+
+    <a href="#">Trafik</a>
+
+    <a href="#">Evenemang</a>
+
+    <a href="#">Kommuner</a>
 
 </nav>
 
-<section class="ticker">
 
-<span>
-🚨 Trafikolycka E14 • 🌧 Gul varning • 🚓 Polisrapport uppdaterad
-</span>
+<section class="alert-bar">
+
+    <span>🚨 Trafikolycka E14 vid Brunflo</span>
+
+    <span>⚠ Gul vädervarning</span>
+
+    <span>🚓 Polisrapport uppdaterad</span>
 
 </section>
+
 
 <main>
 
-<aside class="left-panel">
+    <aside class="left-panel">
 
-<h2>Senaste händelser</h2>
+        <h2>Senaste händelser</h2>
 
-<div id="police-feed">
-Laddar...
-</div>
+        <div id="police-feed">
 
-</aside>
+            Laddar...
 
-<section class="map-panel">
+        </div>
 
-<div id="map"></div>
+    </aside>
 
-</section>
+    <section class="map-panel">
 
-<aside class="right-panel">
+        <div id="map"></div>
 
-<h2>Just nu</h2>
+        <button id="layer-toggle" title="Kartlager">
+            🗺
+        </button>
 
-</aside>
+        <div id="layer-panel">
+
+            <h3>Kartlager</h3>
+
+            <div id="layer-list"></div>
+
+        </div>
+
+    </section>
+
+    <aside class="right-panel">
+
+        <h2>Just nu</h2>
+
+    </aside>
 
 </main>
 
+
 <section class="news">
 
-<h2>Nyheter från webben</h2>
+    <h2>Nyheter från webben</h2>
 
 </section>
 
+
 <footer>
 
-ZRadar © 2026
+    ZRadar © 2026
 
 </footer>
 
