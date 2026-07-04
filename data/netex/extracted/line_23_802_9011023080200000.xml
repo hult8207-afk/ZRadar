@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:ns2="http://www.opengis.net/gml/3.2" xmlns:ns3="http://www.siri.org.uk/siri" xmlns:ns4="http://www.samtrafiken.se/netex" version="1.15:NO-NeTEx-networktimetable:1.5">
+    <PublicationTimestamp>2026-07-04T04:01:52</PublicationTimestamp>
+    <ParticipantRef>SAM</ParticipantRef>
+    <dataObjects>
+        <CompositeFrame created="2026-07-04T04:01:52" version="20260704040152" id="SE:023:CompositeFrame:9011023080200000">
+            <ValidBetween>
+                <FromDate>1970-01-01T00:00:00</FromDate>
+            </ValidBetween>
+            <codespaces>
+                <Codespace id="SE:023">
+                    <Xmlns>SE:023</Xmlns>
+                    <XmlnsUrl>http://www.samtrafiken.se/ns/jamtland</XmlnsUrl>
+                </Codespace>
+            </codespaces>
+            <FrameDefaults>
+                <DefaultLocale>
+                    <TimeZone>Europe/Stockholm</TimeZone>
+                    <DefaultLanguage>sv</DefaultLanguage>
+                </DefaultLocale>
+                <DefaultLocationSystem>4326</DefaultLocationSystem>
+            </FrameDefaults>
+            <frames>
+                <ServiceFrame version="20260704040152" id="SE:023:ServiceFrame:9011023080200000">
+                    <routes>
+                        <Route version="any" id="SE:023:Route:230000000000005222">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000168229">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000168230">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000168231">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000005223">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000168232">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000168233">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000168234">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000005221">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000168226">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000168227">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000168228">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006824">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000215812">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000215813">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000215814">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006822">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000215806">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000215807">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000215808">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006823">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000215809">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396001"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000215810">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183001"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000215811">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000005224">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>inbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000168235">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000168236">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183002"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000168237">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396002"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000005225">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>inbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000168238">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000168239">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183002"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000168240">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396002"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006826">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>inbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000215818">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000215819">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183002"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000215820">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396002"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006825">
+                            <Name>802</Name>
+                            <LineRef ref="SE:023:Line:9011023080200000" version="260624"/>
+                            <DirectionType>inbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000215815">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000130002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000215816">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023008183002"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000215817">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000396002"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                    </routes>
+                    <lines>
+                        <Line version="260624" id="SE:023:Line:9011023080200000">
+                            <ValidBetween>
+<FromDate>2026-06-24T00:00:00</FromDate>
+<ToDate>2026-12-13T00:00:00</ToDate>
+                            </ValidBetween>
+                            <Name>802</Name>
+                            <TransportMode>taxi</TransportMode>
+                            <PublicCode>802</PublicCode>
+                            <PrivateCode>802</PrivateCode>
+                            <RepresentedByGroupRef ref="SE:023:Network:9010023000000000"/>
+                        </Line>
+                    </lines>
+                    <journeyPatterns>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000005222">
+                            <RouteRef ref="SE:023:Route:230000000000005222" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168229">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000005456"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168230">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168231">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202146">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202147">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000005223">
+                            <RouteRef ref="SE:023:Route:230000000000005223" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168232">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000005457"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168233">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168234">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202148">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202149">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000005221">
+                            <RouteRef ref="SE:023:Route:230000000000005221" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168226">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000005455"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168227">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168228">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202150">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202151">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006824">
+                            <RouteRef ref="SE:023:Route:230000000000006824" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215812">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000007138"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215813">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215814">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202152">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202153">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006822">
+                            <RouteRef ref="SE:023:Route:230000000000006822" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215806">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000007136"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215807">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215808">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202154">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202155">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006823">
+                            <RouteRef ref="SE:023:Route:230000000000006823" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215809">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396001"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000007137"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215810">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215811">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202156">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000039601_9025023000818301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202157">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818301_9025023000013001"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000005224">
+                            <RouteRef ref="SE:023:Route:230000000000005224" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168235">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000005458"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168236">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168237">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202158">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000013002_9025023000818302"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202159">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818302_9025023000039602"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000005225">
+                            <RouteRef ref="SE:023:Route:230000000000005225" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168238">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000005459"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168239">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168240">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202160">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000013002_9025023000818302"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202161">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818302_9025023000039602"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006826">
+                            <RouteRef ref="SE:023:Route:230000000000006826" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215818">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000007140"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215819">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215820">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202162">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000013002_9025023000818302"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202163">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818302_9025023000039602"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006825">
+                            <RouteRef ref="SE:023:Route:230000000000006825" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215815">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000130002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000007139"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215816">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023008183002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215817">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000396002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202164">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000013002_9025023000818302"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:TAXI_202165">
+    <ServiceLinkRef ref="SE:023:ServiceLink:TAXI_9025023000818302_9025023000039602"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                    </journeyPatterns>
+                </ServiceFrame>
+                <TimetableFrame version="20260704040152" id="SE:023:TimetableFrame:9011023080200000">
+                    <vehicleJourneys>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000005221">
+                            <PrivateCode>1</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:mg1lh0jnjtm0de8rva5los6q0de2h691"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000005221" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168226">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168226" version="any"/>
+    <DepartureTime>05:45:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168227">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168227" version="any"/>
+    <ArrivalTime>05:49:06</ArrivalTime>
+    <DepartureTime>05:49:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168228">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005221_230000000000168228" version="any"/>
+    <ArrivalTime>05:50:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000005222">
+                            <PrivateCode>3</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:mg1lh0jnjtm0de8rva5los6q0de2h691"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000005222" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168229">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168229" version="any"/>
+    <DepartureTime>06:10:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168230">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168230" version="any"/>
+    <ArrivalTime>06:14:06</ArrivalTime>
+    <DepartureTime>06:14:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168231">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005222_230000000000168231" version="any"/>
+    <ArrivalTime>06:15:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006822">
+                            <PrivateCode>1</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:2oc747vob8b1rv356dejkv23kjqkotvf"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006822" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215806">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215806" version="any"/>
+    <DepartureTime>05:45:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215807">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215807" version="any"/>
+    <ArrivalTime>05:49:06</ArrivalTime>
+    <DepartureTime>05:49:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215808">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006822_230000000000215808" version="any"/>
+    <ArrivalTime>05:50:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006823">
+                            <PrivateCode>3</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:2oc747vob8b1rv356dejkv23kjqkotvf"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006823" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215809">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215809" version="any"/>
+    <DepartureTime>06:10:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215810">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215810" version="any"/>
+    <ArrivalTime>06:14:06</ArrivalTime>
+    <DepartureTime>06:14:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215811">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006823_230000000000215811" version="any"/>
+    <ArrivalTime>06:15:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006824">
+                            <PrivateCode>5</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:2oc747vob8b1rv356dejkv23kjqkotvf"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006824" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215812">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215812" version="any"/>
+    <DepartureTime>07:05:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215813">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215813" version="any"/>
+    <ArrivalTime>07:09:06</ArrivalTime>
+    <DepartureTime>07:09:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215814">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006824_230000000000215814" version="any"/>
+    <ArrivalTime>07:10:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000005223">
+                            <PrivateCode>5</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:mg1lh0jnjtm0de8rva5los6q0de2h691"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000005223" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168232">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168232" version="any"/>
+    <DepartureTime>07:05:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168233">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168233" version="any"/>
+    <ArrivalTime>07:09:06</ArrivalTime>
+    <DepartureTime>07:09:06</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168234">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005223_230000000000168234" version="any"/>
+    <ArrivalTime>07:10:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000005224">
+                            <PrivateCode>2</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:mg1lh0jnjtm0de8rva5los6q0de2h691"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000005224" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168235">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168235" version="any"/>
+    <DepartureTime>16:50:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168236">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168236" version="any"/>
+    <ArrivalTime>16:50:24</ArrivalTime>
+    <DepartureTime>16:50:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168237">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005224_230000000000168237" version="any"/>
+    <ArrivalTime>16:55:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000005225">
+                            <PrivateCode>4</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:mg1lh0jnjtm0de8rva5los6q0de2h691"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000005225" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168238">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168238" version="any"/>
+    <DepartureTime>17:50:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168239">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168239" version="any"/>
+    <ArrivalTime>17:50:24</ArrivalTime>
+    <DepartureTime>17:50:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000168240">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000005225_230000000000168240" version="any"/>
+    <ArrivalTime>17:55:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006825">
+                            <PrivateCode>2</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:2oc747vob8b1rv356dejkv23kjqkotvf"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006825" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215815">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215815" version="any"/>
+    <DepartureTime>16:50:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215816">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215816" version="any"/>
+    <ArrivalTime>16:50:24</ArrivalTime>
+    <DepartureTime>16:50:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215817">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006825_230000000000215817" version="any"/>
+    <ArrivalTime>16:55:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006826">
+                            <PrivateCode>4</PrivateCode>
+                            <TransportMode>taxi</TransportMode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:2oc747vob8b1rv356dejkv23kjqkotvf"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006826" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023000600000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215818">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215818" version="any"/>
+    <DepartureTime>17:50:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215819">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215819" version="any"/>
+    <ArrivalTime>17:50:24</ArrivalTime>
+    <DepartureTime>17:50:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000215820">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006826_230000000000215820" version="any"/>
+    <ArrivalTime>17:55:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                            <FlexibleServiceProperties>
+<FlexibleServiceType>fixedPassingTimes</FlexibleServiceType>
+<BookingContact>
+    <Phone>0771-82 00 83</Phone>
+</BookingContact>
+<BookWhen>untilPreviousDay</BookWhen>
+<LatestBookingTime>16:00:00</LatestBookingTime>
+<BookingNote>Utföres endast efter förbeställning på tel 0771-820083. Beställning skall ske senast kl.16:00 vardag före resdag. Inställd resa ska avbokas snarast möjligt.</BookingNote>
+                            </FlexibleServiceProperties>
+                        </ServiceJourney>
+                    </vehicleJourneys>
+                </TimetableFrame>
+            </frames>
+        </CompositeFrame>
+    </dataObjects>
+</PublicationDelivery>

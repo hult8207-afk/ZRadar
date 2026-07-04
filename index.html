@@ -122,7 +122,61 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
             <h3>Kartlager</h3>
 
-            <div id="layer-list"></div>
+            <div id="layer-list">
+
+    <label>
+
+        <input
+            type="checkbox"
+            checked
+            onchange="toggleLayer('busStops')">
+
+        Busshållplatser
+
+    </label>
+
+    <label>
+
+        <input
+            type="checkbox"
+            checked
+            onchange="toggleLayer('busRoutes')">
+
+        Busslinjer
+
+    </label>
+
+    <label>
+
+        <input
+            type="checkbox"
+            onchange="toggleLayer('traffic')">
+
+        Trafik
+
+    </label>
+
+    <label>
+
+        <input
+            type="checkbox"
+            onchange="toggleLayer('weather')">
+
+        Väder
+
+    </label>
+
+    <label>
+
+        <input
+            type="checkbox"
+            onchange="toggleLayer('police')">
+
+        Polis
+
+    </label>
+
+</div>
 
         </div>
 

@@ -1,0 +1,1349 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:ns2="http://www.opengis.net/gml/3.2" xmlns:ns3="http://www.siri.org.uk/siri" xmlns:ns4="http://www.samtrafiken.se/netex" version="1.15:NO-NeTEx-networktimetable:1.5">
+    <PublicationTimestamp>2026-07-04T04:01:52</PublicationTimestamp>
+    <ParticipantRef>SAM</ParticipantRef>
+    <dataObjects>
+        <CompositeFrame created="2026-07-04T04:01:52" version="20260704040152" id="SE:023:CompositeFrame:9011023060900000">
+            <ValidBetween>
+                <FromDate>1970-01-01T00:00:00</FromDate>
+            </ValidBetween>
+            <codespaces>
+                <Codespace id="SE:023">
+                    <Xmlns>SE:023</Xmlns>
+                    <XmlnsUrl>http://www.samtrafiken.se/ns/jamtland</XmlnsUrl>
+                </Codespace>
+            </codespaces>
+            <FrameDefaults>
+                <DefaultLocale>
+                    <TimeZone>Europe/Stockholm</TimeZone>
+                    <DefaultLanguage>sv</DefaultLanguage>
+                </DefaultLocale>
+                <DefaultLocationSystem>4326</DefaultLocationSystem>
+            </FrameDefaults>
+            <frames>
+                <ServiceFrame version="20260704040152" id="SE:023:ServiceFrame:9011023060900000">
+                    <routes>
+                        <Route version="any" id="SE:023:Route:230000000000006643">
+                            <Name>609</Name>
+                            <LineRef ref="SE:023:Line:9011023060900000" version="260820"/>
+                            <DirectionType>inbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000212981">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001264002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000212982">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001001002"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000212983">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001279002"/>
+</PointOnRoute>
+<PointOnRoute order="4" version="any" id="SE:023:PointOnRoute:230000000000212984">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000467002"/>
+</PointOnRoute>
+<PointOnRoute order="5" version="any" id="SE:023:PointOnRoute:230000000000212985">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001278002"/>
+</PointOnRoute>
+<PointOnRoute order="6" version="any" id="SE:023:PointOnRoute:230000000000212986">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001262002"/>
+</PointOnRoute>
+<PointOnRoute order="7" version="any" id="SE:023:PointOnRoute:230000000000212987">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001058002"/>
+</PointOnRoute>
+<PointOnRoute order="8" version="any" id="SE:023:PointOnRoute:230000000000212988">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000725002"/>
+</PointOnRoute>
+<PointOnRoute order="9" version="any" id="SE:023:PointOnRoute:230000000000212989">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000723002"/>
+</PointOnRoute>
+<PointOnRoute order="10" version="any" id="SE:023:PointOnRoute:230000000000212990">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001277002"/>
+</PointOnRoute>
+<PointOnRoute order="11" version="any" id="SE:023:PointOnRoute:230000000000212991">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001276002"/>
+</PointOnRoute>
+<PointOnRoute order="12" version="any" id="SE:023:PointOnRoute:230000000000212992">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000721002"/>
+</PointOnRoute>
+<PointOnRoute order="13" version="any" id="SE:023:PointOnRoute:230000000000212993">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001275002"/>
+</PointOnRoute>
+<PointOnRoute order="14" version="any" id="SE:023:PointOnRoute:230000000000212994">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001154002"/>
+</PointOnRoute>
+<PointOnRoute order="15" version="any" id="SE:023:PointOnRoute:230000000000212995">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000468002"/>
+</PointOnRoute>
+<PointOnRoute order="16" version="any" id="SE:023:PointOnRoute:230000000000212996">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000486001"/>
+</PointOnRoute>
+<PointOnRoute order="17" version="any" id="SE:023:PointOnRoute:230000000000212997">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001256001"/>
+</PointOnRoute>
+<PointOnRoute order="18" version="any" id="SE:023:PointOnRoute:230000000000212998">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001332001"/>
+</PointOnRoute>
+<PointOnRoute order="19" version="any" id="SE:023:PointOnRoute:230000000000212999">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001257001"/>
+</PointOnRoute>
+<PointOnRoute order="20" version="any" id="SE:023:PointOnRoute:230000000000213000">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000485001"/>
+</PointOnRoute>
+<PointOnRoute order="21" version="any" id="SE:023:PointOnRoute:230000000000213001">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001230001"/>
+</PointOnRoute>
+<PointOnRoute order="22" version="any" id="SE:023:PointOnRoute:230000000000213002">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001239001"/>
+</PointOnRoute>
+<PointOnRoute order="23" version="any" id="SE:023:PointOnRoute:230000000000213003">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000441003"/>
+</PointOnRoute>
+<PointOnRoute order="24" version="any" id="SE:023:PointOnRoute:230000000000213004">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001042001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006642">
+                            <Name>609</Name>
+                            <LineRef ref="SE:023:Line:9011023060900000" version="260820"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000212957">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001042002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000212958">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000441004"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000212959">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001239002"/>
+</PointOnRoute>
+<PointOnRoute order="4" version="any" id="SE:023:PointOnRoute:230000000000212960">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001230002"/>
+</PointOnRoute>
+<PointOnRoute order="5" version="any" id="SE:023:PointOnRoute:230000000000212961">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000485002"/>
+</PointOnRoute>
+<PointOnRoute order="6" version="any" id="SE:023:PointOnRoute:230000000000212962">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001257002"/>
+</PointOnRoute>
+<PointOnRoute order="7" version="any" id="SE:023:PointOnRoute:230000000000212963">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001332002"/>
+</PointOnRoute>
+<PointOnRoute order="8" version="any" id="SE:023:PointOnRoute:230000000000212964">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001256002"/>
+</PointOnRoute>
+<PointOnRoute order="9" version="any" id="SE:023:PointOnRoute:230000000000212965">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000486002"/>
+</PointOnRoute>
+<PointOnRoute order="10" version="any" id="SE:023:PointOnRoute:230000000000212966">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000468001"/>
+</PointOnRoute>
+<PointOnRoute order="11" version="any" id="SE:023:PointOnRoute:230000000000212967">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001154001"/>
+</PointOnRoute>
+<PointOnRoute order="12" version="any" id="SE:023:PointOnRoute:230000000000212968">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001275001"/>
+</PointOnRoute>
+<PointOnRoute order="13" version="any" id="SE:023:PointOnRoute:230000000000212969">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000721001"/>
+</PointOnRoute>
+<PointOnRoute order="14" version="any" id="SE:023:PointOnRoute:230000000000212970">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001276001"/>
+</PointOnRoute>
+<PointOnRoute order="15" version="any" id="SE:023:PointOnRoute:230000000000212971">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001277001"/>
+</PointOnRoute>
+<PointOnRoute order="16" version="any" id="SE:023:PointOnRoute:230000000000212972">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000723001"/>
+</PointOnRoute>
+<PointOnRoute order="17" version="any" id="SE:023:PointOnRoute:230000000000212973">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000725001"/>
+</PointOnRoute>
+<PointOnRoute order="18" version="any" id="SE:023:PointOnRoute:230000000000212974">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001058001"/>
+</PointOnRoute>
+<PointOnRoute order="19" version="any" id="SE:023:PointOnRoute:230000000000212975">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001262001"/>
+</PointOnRoute>
+<PointOnRoute order="20" version="any" id="SE:023:PointOnRoute:230000000000212976">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001278001"/>
+</PointOnRoute>
+<PointOnRoute order="21" version="any" id="SE:023:PointOnRoute:230000000000212977">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000467001"/>
+</PointOnRoute>
+<PointOnRoute order="22" version="any" id="SE:023:PointOnRoute:230000000000212978">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001266001"/>
+</PointOnRoute>
+<PointOnRoute order="23" version="any" id="SE:023:PointOnRoute:230000000000212979">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001001001"/>
+</PointOnRoute>
+<PointOnRoute order="24" version="any" id="SE:023:PointOnRoute:230000000000212980">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001264001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                        <Route version="any" id="SE:023:Route:230000000000006641">
+                            <Name>609</Name>
+                            <LineRef ref="SE:023:Line:9011023060900000" version="260820"/>
+                            <DirectionType>outbound</DirectionType>
+                            <pointsInSequence>
+<PointOnRoute order="1" version="any" id="SE:023:PointOnRoute:230000000000212933">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001042002"/>
+</PointOnRoute>
+<PointOnRoute order="2" version="any" id="SE:023:PointOnRoute:230000000000212934">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000441004"/>
+</PointOnRoute>
+<PointOnRoute order="3" version="any" id="SE:023:PointOnRoute:230000000000212935">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001239002"/>
+</PointOnRoute>
+<PointOnRoute order="4" version="any" id="SE:023:PointOnRoute:230000000000212936">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001230002"/>
+</PointOnRoute>
+<PointOnRoute order="5" version="any" id="SE:023:PointOnRoute:230000000000212937">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000485002"/>
+</PointOnRoute>
+<PointOnRoute order="6" version="any" id="SE:023:PointOnRoute:230000000000212938">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001257002"/>
+</PointOnRoute>
+<PointOnRoute order="7" version="any" id="SE:023:PointOnRoute:230000000000212939">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001332002"/>
+</PointOnRoute>
+<PointOnRoute order="8" version="any" id="SE:023:PointOnRoute:230000000000212940">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001256002"/>
+</PointOnRoute>
+<PointOnRoute order="9" version="any" id="SE:023:PointOnRoute:230000000000212941">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000486002"/>
+</PointOnRoute>
+<PointOnRoute order="10" version="any" id="SE:023:PointOnRoute:230000000000212942">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000468001"/>
+</PointOnRoute>
+<PointOnRoute order="11" version="any" id="SE:023:PointOnRoute:230000000000212943">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001154001"/>
+</PointOnRoute>
+<PointOnRoute order="12" version="any" id="SE:023:PointOnRoute:230000000000212944">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001275001"/>
+</PointOnRoute>
+<PointOnRoute order="13" version="any" id="SE:023:PointOnRoute:230000000000212945">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000721001"/>
+</PointOnRoute>
+<PointOnRoute order="14" version="any" id="SE:023:PointOnRoute:230000000000212946">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001276001"/>
+</PointOnRoute>
+<PointOnRoute order="15" version="any" id="SE:023:PointOnRoute:230000000000212947">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001277001"/>
+</PointOnRoute>
+<PointOnRoute order="16" version="any" id="SE:023:PointOnRoute:230000000000212948">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000723001"/>
+</PointOnRoute>
+<PointOnRoute order="17" version="any" id="SE:023:PointOnRoute:230000000000212949">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000725001"/>
+</PointOnRoute>
+<PointOnRoute order="18" version="any" id="SE:023:PointOnRoute:230000000000212950">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001058001"/>
+</PointOnRoute>
+<PointOnRoute order="19" version="any" id="SE:023:PointOnRoute:230000000000212951">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001262001"/>
+</PointOnRoute>
+<PointOnRoute order="20" version="any" id="SE:023:PointOnRoute:230000000000212952">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001278001"/>
+</PointOnRoute>
+<PointOnRoute order="21" version="any" id="SE:023:PointOnRoute:230000000000212953">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023000467001"/>
+</PointOnRoute>
+<PointOnRoute order="22" version="any" id="SE:023:PointOnRoute:230000000000212954">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001266001"/>
+</PointOnRoute>
+<PointOnRoute order="23" version="any" id="SE:023:PointOnRoute:230000000000212955">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001001001"/>
+</PointOnRoute>
+<PointOnRoute order="24" version="any" id="SE:023:PointOnRoute:230000000000212956">
+    <RoutePointRef ref="SE:023:RoutePoint:9022023001264001"/>
+</PointOnRoute>
+                            </pointsInSequence>
+                        </Route>
+                    </routes>
+                    <lines>
+                        <Line version="260820" id="SE:023:Line:9011023060900000">
+                            <ValidBetween>
+<FromDate>2026-08-20T00:00:00</FromDate>
+<ToDate>2026-12-13T00:00:00</ToDate>
+                            </ValidBetween>
+                            <Name>609</Name>
+                            <TransportMode>bus</TransportMode>
+                            <TransportSubmode>
+<BusSubmode>unknown</BusSubmode>
+                            </TransportSubmode>
+                            <PublicCode>609</PublicCode>
+                            <PrivateCode>609</PrivateCode>
+                            <RepresentedByGroupRef ref="SE:023:Network:9010023000000000"/>
+                        </Line>
+                    </lines>
+                    <journeyPatterns>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006643">
+                            <RouteRef ref="SE:023:Route:230000000000006643" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212981">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001264002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000006955"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212982">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001001002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212983">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001279002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="4" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212984">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000467002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="5" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212985">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001278002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="6" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212986">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001262002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="7" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212987">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001058002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="8" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212988">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000725002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="9" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212989">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000723002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="10" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212990">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001277002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="11" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212991">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001276002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="12" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212992">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000721002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="13" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212993">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001275002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="14" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212994">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001154002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="15" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212995">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000468002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="16" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212996">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000486001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="17" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212997">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001256001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="18" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212998">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001332001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="19" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212999">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001257001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="20" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213000">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000485001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="21" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213001">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001230001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="22" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213002">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001239001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="23" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213003">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000441003"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="24" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213004">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001042001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204898">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126402_9025023000100102"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204899">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000100102_9025023000127902"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="3" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204900">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127902_9025023000046702"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="4" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204901">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046702_9025023000127802"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="5" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204902">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127802_9025023000126202"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="6" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204903">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126202_9025023000105802"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="7" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204904">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000105802_9025023000072502"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="8" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204905">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072502_9025023000072302"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="9" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204906">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072302_9025023000127702"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="10" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204907">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127702_9025023000127602"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="11" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204908">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127602_9025023000072102"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="12" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204909">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072102_9025023000127502"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="13" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204910">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127502_9025023000115402"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="14" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204911">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000115402_9025023000046802"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="15" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204912">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046802_9025023000048601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="16" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204913">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048601_9025023000125601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="17" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204914">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125601_9025023000133201"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="18" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204915">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000133201_9025023000125701"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="19" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204916">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125701_9025023000048501"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="20" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204917">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048501_9025023000123001"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="21" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204918">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123001_9025023000123901"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="22" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204919">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123901_9025023000044103"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="23" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204920">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000044103_9025023000104201"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006642">
+                            <RouteRef ref="SE:023:Route:230000000000006642" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212957">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001042002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000006954"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212958">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000441004"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212959">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001239002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="4" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212960">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001230002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="5" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212961">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000485002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="6" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212962">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001257002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="7" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212963">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001332002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="8" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212964">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001256002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="9" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212965">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000486002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="10" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212966">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000468001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="11" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212967">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001154001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="12" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212968">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001275001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="13" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212969">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000721001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="14" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212970">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001276001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="15" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212971">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001277001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="16" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212972">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000723001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="17" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212973">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000725001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="18" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212974">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001058001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="19" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212975">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001262001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="20" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212976">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001278001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="21" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212977">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000467001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="22" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212978">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001266001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="23" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212979">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001001001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="24" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212980">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001264001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204921">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000104202_9025023000044104"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204922">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000044104_9025023000123902"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="3" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204923">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123902_9025023000123002"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="4" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204924">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123002_9025023000048502"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="5" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204925">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048502_9025023000125702"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="6" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204926">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125702_9025023000133202"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="7" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204927">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000133202_9025023000125602"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="8" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204928">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125602_9025023000048602"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="9" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204929">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048602_9025023000046801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="10" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204930">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046801_9025023000115401"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="11" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204931">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000115401_9025023000127501"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="12" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204932">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127501_9025023000072101"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="13" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204933">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072101_9025023000127601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="14" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204934">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127601_9025023000127701"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="15" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204935">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127701_9025023000072301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="16" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204936">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072301_9025023000072501"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="17" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204937">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072501_9025023000105801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="18" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204938">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000105801_9025023000126201"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="19" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204939">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126201_9025023000127801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="20" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204940">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127801_9025023000046701"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="21" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204941">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046701_9025023000126601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="22" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204942">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126601_9025023000100101"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="23" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204943">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000100101_9025023000126401"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                        <JourneyPattern version="any" id="SE:023:JourneyPattern:230000000000006641">
+                            <RouteRef ref="SE:023:Route:230000000000006641" version="any"/>
+                            <pointsInSequence>
+<StopPointInJourneyPattern order="1" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212933">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001042002"/>
+    <ForAlighting>false</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <DestinationDisplayRef ref="SE:023:DestinationDisplay:230000000000006953"/>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="2" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212934">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000441004"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="3" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212935">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001239002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="4" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212936">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001230002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="5" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212937">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000485002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="6" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212938">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001257002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="7" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212939">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001332002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="8" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212940">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001256002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="9" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212941">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000486002"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="10" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212942">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000468001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="11" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212943">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001154001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="12" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212944">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001275001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="13" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212945">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000721001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="14" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212946">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001276001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="15" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212947">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001277001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="16" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212948">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000723001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="17" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212949">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000725001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="18" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212950">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001058001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="19" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212951">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001262001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="20" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212952">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001278001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="21" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212953">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023000467001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="22" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212954">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001266001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="23" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212955">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001001001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>true</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+<StopPointInJourneyPattern order="24" version="any" id="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212956">
+    <ScheduledStopPointRef ref="SE:023:ScheduledStopPoint:9022023001264001"/>
+    <ForAlighting>true</ForAlighting>
+    <ForBoarding>false</ForBoarding>
+    <RequestStop>true</RequestStop>
+</StopPointInJourneyPattern>
+                            </pointsInSequence>
+                            <linksInSequence>
+<ServiceLinkInJourneyPattern order="1" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204944">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000104202_9025023000044104"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="2" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204945">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000044104_9025023000123902"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="3" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204946">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123902_9025023000123002"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="4" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204947">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000123002_9025023000048502"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="5" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204948">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048502_9025023000125702"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="6" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204949">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125702_9025023000133202"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="7" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204950">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000133202_9025023000125602"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="8" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204951">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000125602_9025023000048602"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="9" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204952">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000048602_9025023000046801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="10" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204953">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046801_9025023000115401"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="11" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204954">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000115401_9025023000127501"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="12" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204955">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127501_9025023000072101"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="13" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204956">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072101_9025023000127601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="14" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204957">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127601_9025023000127701"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="15" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204958">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127701_9025023000072301"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="16" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204959">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072301_9025023000072501"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="17" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204960">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000072501_9025023000105801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="18" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204961">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000105801_9025023000126201"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="19" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204962">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126201_9025023000127801"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="20" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204963">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000127801_9025023000046701"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="21" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204964">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000046701_9025023000126601"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="22" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204965">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000126601_9025023000100101"/>
+</ServiceLinkInJourneyPattern>
+<ServiceLinkInJourneyPattern order="23" version="any" id="SE:023:ServiceLinkInJourneyPattern:BUS_204966">
+    <ServiceLinkRef ref="SE:023:ServiceLink:BUS_9025023000100101_9025023000126401"/>
+</ServiceLinkInJourneyPattern>
+                            </linksInSequence>
+                        </JourneyPattern>
+                    </journeyPatterns>
+                </ServiceFrame>
+                <TimetableFrame version="20260704040152" id="SE:023:TimetableFrame:9011023060900000">
+                    <vehicleJourneys>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006642">
+                            <PrivateCode>4</PrivateCode>
+                            <TransportMode>bus</TransportMode>
+                            <TransportSubmode>
+<BusSubmode>unknown</BusSubmode>
+                            </TransportSubmode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:hkaa5k18dnic98bdfpvm1p9dujhagkpr"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006642" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023002500000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212957">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212957" version="any"/>
+    <DepartureTime>16:00:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212958">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212958" version="any"/>
+    <ArrivalTime>16:00:22</ArrivalTime>
+    <DepartureTime>16:00:22</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212959">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212959" version="any"/>
+    <ArrivalTime>16:01:32</ArrivalTime>
+    <DepartureTime>16:01:32</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212960">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212960" version="any"/>
+    <ArrivalTime>16:03:02</ArrivalTime>
+    <DepartureTime>16:03:02</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212961">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212961" version="any"/>
+    <ArrivalTime>16:04:00</ArrivalTime>
+    <DepartureTime>16:04:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212962">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212962" version="any"/>
+    <ArrivalTime>16:05:24</ArrivalTime>
+    <DepartureTime>16:05:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212963">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212963" version="any"/>
+    <ArrivalTime>16:06:07</ArrivalTime>
+    <DepartureTime>16:06:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212964">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212964" version="any"/>
+    <ArrivalTime>16:07:17</ArrivalTime>
+    <DepartureTime>16:07:17</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212965">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212965" version="any"/>
+    <ArrivalTime>16:08:47</ArrivalTime>
+    <DepartureTime>16:08:47</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212966">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212966" version="any"/>
+    <ArrivalTime>16:10:00</ArrivalTime>
+    <DepartureTime>16:10:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212967">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212967" version="any"/>
+    <ArrivalTime>16:10:32</ArrivalTime>
+    <DepartureTime>16:10:32</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212968">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212968" version="any"/>
+    <ArrivalTime>16:11:04</ArrivalTime>
+    <DepartureTime>16:11:04</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212969">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212969" version="any"/>
+    <ArrivalTime>16:11:31</ArrivalTime>
+    <DepartureTime>16:11:31</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212970">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212970" version="any"/>
+    <ArrivalTime>16:12:15</ArrivalTime>
+    <DepartureTime>16:12:15</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212971">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212971" version="any"/>
+    <ArrivalTime>16:12:28</ArrivalTime>
+    <DepartureTime>16:12:28</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212972">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212972" version="any"/>
+    <ArrivalTime>16:13:07</ArrivalTime>
+    <DepartureTime>16:13:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212973">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212973" version="any"/>
+    <ArrivalTime>16:13:35</ArrivalTime>
+    <DepartureTime>16:13:35</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212974">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212974" version="any"/>
+    <ArrivalTime>16:14:44</ArrivalTime>
+    <DepartureTime>16:14:44</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212975">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212975" version="any"/>
+    <ArrivalTime>16:15:28</ArrivalTime>
+    <DepartureTime>16:15:28</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212976">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212976" version="any"/>
+    <ArrivalTime>16:16:07</ArrivalTime>
+    <DepartureTime>16:16:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212977">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212977" version="any"/>
+    <ArrivalTime>16:17:10</ArrivalTime>
+    <DepartureTime>16:17:10</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212978">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212978" version="any"/>
+    <ArrivalTime>16:17:43</ArrivalTime>
+    <DepartureTime>16:17:43</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212979">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212979" version="any"/>
+    <ArrivalTime>16:18:44</ArrivalTime>
+    <DepartureTime>16:18:44</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212980">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006642_230000000000212980" version="any"/>
+    <ArrivalTime>16:20:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006641">
+                            <PrivateCode>2</PrivateCode>
+                            <TransportMode>bus</TransportMode>
+                            <TransportSubmode>
+<BusSubmode>unknown</BusSubmode>
+                            </TransportSubmode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:qhrm511evvp0h991lpg92fh16aalu28v"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006641" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023002500000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212933">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212933" version="any"/>
+    <DepartureTime>14:00:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212934">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212934" version="any"/>
+    <ArrivalTime>14:00:22</ArrivalTime>
+    <DepartureTime>14:00:22</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212935">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212935" version="any"/>
+    <ArrivalTime>14:01:32</ArrivalTime>
+    <DepartureTime>14:01:32</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212936">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212936" version="any"/>
+    <ArrivalTime>14:03:02</ArrivalTime>
+    <DepartureTime>14:03:02</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212937">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212937" version="any"/>
+    <ArrivalTime>14:04:00</ArrivalTime>
+    <DepartureTime>14:04:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212938">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212938" version="any"/>
+    <ArrivalTime>14:05:24</ArrivalTime>
+    <DepartureTime>14:05:24</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212939">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212939" version="any"/>
+    <ArrivalTime>14:06:07</ArrivalTime>
+    <DepartureTime>14:06:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212940">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212940" version="any"/>
+    <ArrivalTime>14:07:17</ArrivalTime>
+    <DepartureTime>14:07:17</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212941">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212941" version="any"/>
+    <ArrivalTime>14:08:47</ArrivalTime>
+    <DepartureTime>14:08:47</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212942">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212942" version="any"/>
+    <ArrivalTime>14:10:00</ArrivalTime>
+    <DepartureTime>14:10:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212943">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212943" version="any"/>
+    <ArrivalTime>14:10:32</ArrivalTime>
+    <DepartureTime>14:10:32</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212944">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212944" version="any"/>
+    <ArrivalTime>14:11:04</ArrivalTime>
+    <DepartureTime>14:11:04</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212945">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212945" version="any"/>
+    <ArrivalTime>14:11:31</ArrivalTime>
+    <DepartureTime>14:11:31</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212946">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212946" version="any"/>
+    <ArrivalTime>14:12:15</ArrivalTime>
+    <DepartureTime>14:12:15</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212947">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212947" version="any"/>
+    <ArrivalTime>14:12:28</ArrivalTime>
+    <DepartureTime>14:12:28</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212948">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212948" version="any"/>
+    <ArrivalTime>14:13:07</ArrivalTime>
+    <DepartureTime>14:13:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212949">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212949" version="any"/>
+    <ArrivalTime>14:13:35</ArrivalTime>
+    <DepartureTime>14:13:35</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212950">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212950" version="any"/>
+    <ArrivalTime>14:14:44</ArrivalTime>
+    <DepartureTime>14:14:44</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212951">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212951" version="any"/>
+    <ArrivalTime>14:15:28</ArrivalTime>
+    <DepartureTime>14:15:28</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212952">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212952" version="any"/>
+    <ArrivalTime>14:16:07</ArrivalTime>
+    <DepartureTime>14:16:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212953">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212953" version="any"/>
+    <ArrivalTime>14:17:10</ArrivalTime>
+    <DepartureTime>14:17:10</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212954">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212954" version="any"/>
+    <ArrivalTime>14:17:43</ArrivalTime>
+    <DepartureTime>14:17:43</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212955">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212955" version="any"/>
+    <ArrivalTime>14:18:44</ArrivalTime>
+    <DepartureTime>14:18:44</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212956">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006641_230000000000212956" version="any"/>
+    <ArrivalTime>14:20:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                        </ServiceJourney>
+                        <ServiceJourney version="any" id="SE:023:ServiceJourney:230000000000006643">
+                            <PrivateCode>1</PrivateCode>
+                            <TransportMode>bus</TransportMode>
+                            <TransportSubmode>
+<BusSubmode>unknown</BusSubmode>
+                            </TransportSubmode>
+                            <dayTypes>
+<DayTypeRef ref="SE:023:DayType:v256tael6qj5tmsdtorubvliusb8n0mb"/>
+                            </dayTypes>
+                            <JourneyPatternRef ref="SE:023:JourneyPattern:230000000000006643" version="any"/>
+                            <OperatorRef ref="SE:023:Operator:9013023002500000"/>
+                            <passingTimes>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212981">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212981" version="any"/>
+    <DepartureTime>08:00:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212982">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212982" version="any"/>
+    <ArrivalTime>08:00:16</ArrivalTime>
+    <DepartureTime>08:00:16</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212983">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212983" version="any"/>
+    <ArrivalTime>08:00:54</ArrivalTime>
+    <DepartureTime>08:00:54</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212984">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212984" version="any"/>
+    <ArrivalTime>08:01:07</ArrivalTime>
+    <DepartureTime>08:01:07</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212985">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212985" version="any"/>
+    <ArrivalTime>08:01:35</ArrivalTime>
+    <DepartureTime>08:01:35</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212986">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212986" version="any"/>
+    <ArrivalTime>08:01:55</ArrivalTime>
+    <DepartureTime>08:01:55</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212987">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212987" version="any"/>
+    <ArrivalTime>08:02:16</ArrivalTime>
+    <DepartureTime>08:02:16</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212988">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212988" version="any"/>
+    <ArrivalTime>08:02:43</ArrivalTime>
+    <DepartureTime>08:02:43</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212989">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212989" version="any"/>
+    <ArrivalTime>08:02:58</ArrivalTime>
+    <DepartureTime>08:02:58</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212990">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212990" version="any"/>
+    <ArrivalTime>08:03:14</ArrivalTime>
+    <DepartureTime>08:03:14</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212991">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212991" version="any"/>
+    <ArrivalTime>08:03:21</ArrivalTime>
+    <DepartureTime>08:03:21</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212992">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212992" version="any"/>
+    <ArrivalTime>08:03:43</ArrivalTime>
+    <DepartureTime>08:03:43</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212993">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212993" version="any"/>
+    <ArrivalTime>08:04:00</ArrivalTime>
+    <DepartureTime>08:04:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212994">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212994" version="any"/>
+    <ArrivalTime>08:04:19</ArrivalTime>
+    <DepartureTime>08:04:19</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212995">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212995" version="any"/>
+    <ArrivalTime>08:05:00</ArrivalTime>
+    <DepartureTime>08:05:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212996">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212996" version="any"/>
+    <ArrivalTime>08:05:30</ArrivalTime>
+    <DepartureTime>08:05:30</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212997">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212997" version="any"/>
+    <ArrivalTime>08:06:59</ArrivalTime>
+    <DepartureTime>08:06:59</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212998">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212998" version="any"/>
+    <ArrivalTime>08:07:47</ArrivalTime>
+    <DepartureTime>08:07:47</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000212999">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000212999" version="any"/>
+    <ArrivalTime>08:08:22</ArrivalTime>
+    <DepartureTime>08:08:22</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000213000">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213000" version="any"/>
+    <ArrivalTime>08:10:00</ArrivalTime>
+    <DepartureTime>08:10:00</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000213001">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213001" version="any"/>
+    <ArrivalTime>08:11:40</ArrivalTime>
+    <DepartureTime>08:11:40</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000213002">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213002" version="any"/>
+    <ArrivalTime>08:15:12</ArrivalTime>
+    <DepartureTime>08:15:12</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000213003">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213003" version="any"/>
+    <ArrivalTime>08:18:08</ArrivalTime>
+    <DepartureTime>08:18:08</DepartureTime>
+</TimetabledPassingTime>
+<TimetabledPassingTime version="any" id="SE:023:TimetabledPassingTime:230000000000213004">
+    <StopPointInJourneyPatternRef ref="SE:023:StopPointInJourneyPattern:230000000000006643_230000000000213004" version="any"/>
+    <ArrivalTime>08:20:00</ArrivalTime>
+</TimetabledPassingTime>
+                            </passingTimes>
+                        </ServiceJourney>
+                    </vehicleJourneys>
+                </TimetableFrame>
+            </frames>
+        </CompositeFrame>
+    </dataObjects>
+</PublicationDelivery>

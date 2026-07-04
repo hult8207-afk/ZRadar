@@ -180,6 +180,8 @@ const layers = {
 
     busStops: L.layerGroup(),
 
+    busRoutes: L.layerGroup(),
+
     police: L.layerGroup(),
 
     weather: L.layerGroup(),
@@ -254,6 +256,55 @@ async function loadBusStops() {
 }
 
 loadBusStops();
+// =========================
+// TRANSPORT - BUS ROUTES
+// =========================
+
+async function loadBusRoutes() {
+
+    try {
+
+        const response =
+            await fetch("data/netex/generated/routes.json");
+
+        const routes = await response.json();
+
+        console.log(
+            "Loaded",
+            routes.length,
+            "bus route segments"
+        );
+
+        layers.busRoutes.addTo(map);
+
+        routes.forEach(route => {
+
+            L.polyline(route.points, {
+
+                color: "#1976d2",
+
+                weight: 2,
+
+                opacity: 0.55
+
+            }).addTo(layers.busRoutes);
+
+        });
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Could not load bus routes",
+            error
+        );
+
+    }
+
+}
+
+loadBusRoutes();
 // =========================
 // POLICE
 // =========================

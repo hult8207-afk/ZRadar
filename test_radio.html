@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZRadar - Sveriges Radio Test</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#eef2f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    width:360px;
+    background:#fff;
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h2{
+    margin:0 0 20px;
+    font-size:2rem;
+}
+
+.live{
+    color:#d60000;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+#info{
+    min-height:80px;
+}
+
+.label{
+    color:#777;
+    font-size:14px;
+}
+
+.title{
+    font-size:24px;
+    font-weight:700;
+    margin:8px 0;
+}
+
+.time{
+    color:#666;
+}
+
+button{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#5c2eb8;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:#472191;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2 id="channel">Laddar...</h2>
+
+    <div class="live">● LIVE</div>
+
+    <div id="info">
+        Hämtar programinformation...
+    </div>
+
+    <button onclick="lyssnaLive()">
+        ▶ Lyssna Live
+    </button>
+
+</div>
+
+<script>
+
+const CHANNEL_ID = 200;
+
+// Hämta kanalnamn
+fetch(`https://api.sr.se/api/v2/channels/${CHANNEL_ID}?format=json`)
+.then(response => response.json())
+.then(data => {
+    document.getElementById("channel").textContent = data.channel.name;
+});
+
+// Hämta aktuellt program
+fetch(`https://api.sr.se/api/v2/scheduledepisodes/rightnow?channelid=${CHANNEL_ID}&format=json`)
+.then(response => response.json())
+.then(data => {
+
+    const program =
+        data.schedule ||
+        data.currentepisode ||
+        data.episode;
+
+    if(program){
+
+        const start = new Date(program.starttimeutc);
+        const end = new Date(program.endtimeutc);
+
+        const startTid = start.toLocaleTimeString("sv-SE",{
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+
+        const slutTid = end.toLocaleTimeString("sv-SE",{
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+
+        document.getElementById("info").innerHTML = `
+            <div class="label">Nu spelas</div>
+
+            <div class="title">
+                ${program.title}
+            </div>
+
+            <div class="time">
+                ${startTid} – ${slutTid}
+            </div>
+        `;
+
+    }else{
+
+        document.getElementById("info").innerHTML =
+            "Ingen programinformation tillgänglig.";
+
+    }
+
+})
+.catch(error => {
+
+    document.getElementById("info").innerHTML =
+        "Kunde inte hämta programinformation.";
+
+    console.error(error);
+
+});
+
+function lyssnaLive(){
+
+    const width = 420;
+    const height = 760;
+
+    const left = (screen.width-width)/2;
+    const top = (screen.height-height)/2;
+
+    window.open(
+        "https://www.sverigesradio.se/p4jamtland",
+        "SverigesRadio",
+        `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+
+}
+
+</script>
+
+</body>
+</html>
