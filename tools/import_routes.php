@@ -9,6 +9,10 @@ if (!file_exists($input)) {
     die("ERROR: _shared_data.xml not found\n");
 }
 
+echo "=====================================\n";
+echo "ZRadar Route Geometry Importer\n";
+echo "=====================================\n\n";
+
 echo "Opening _shared_data.xml...\n";
 
 $reader = new XMLReader();
@@ -35,7 +39,6 @@ function parsePosList(string $text): array
             (float)$values[$i],
             (float)$values[$i + 1]
         ];
-
     }
 
     return $points;
@@ -44,21 +47,15 @@ function parsePosList(string $text): array
 while ($reader->read()) {
 
     if (
-        $reader->nodeType != XMLReader::ELEMENT ||
-        $reader->localName != "ServiceLink"
+        $reader->nodeType !== XMLReader::ELEMENT ||
+        $reader->localName !== "ServiceLink"
     ) {
         continue;
     }
 
     $totalServiceLinks++;
 
-    $xml = simplexml_load_string(
-    $reader->readOuterXML()
-);
-
-if (!$xml) {
-    continue;
-}
+    $xml = simplexml_load_string($reader->readOuterXML());
 
     if (!$xml) {
         continue;
@@ -74,23 +71,23 @@ if (!$xml) {
 
     $from = (string)$xml->FromPointRef["ref"];
     $to   = (string)$xml->ToPointRef["ref"];
+    $id   = (string)$xml["id"];
 
- $geometry = [];
+    $geometry = [];
 
-$xml->registerXPathNamespace(
-    'gml',
-    'http://www.opengis.net/gml/3.2'
-);
-
-$posList = $xml->xpath('.//gml:posList');
-
-if ($posList && isset($posList[0])) {
-
-    $geometry = parsePosList(
-        (string)$posList[0]
+    $xml->registerXPathNamespace(
+        "gml",
+        "http://www.opengis.net/gml/3.2"
     );
 
-}
+    $posList = $xml->xpath(".//gml:posList");
+
+    if ($posList && isset($posList[0])) {
+
+        $geometry = parsePosList(
+            (string)$posList[0]
+        );
+    }
 
     if (count($geometry) < 2) {
         continue;
@@ -100,6 +97,8 @@ if ($posList && isset($posList[0])) {
 
     $routes[] = [
 
+        "id" => $id,
+
         "from" => $from,
 
         "to" => $to,
@@ -108,15 +107,14 @@ if ($posList && isset($posList[0])) {
 
     ];
 
-    if ($geometryLinks % 500 == 0) {
+    if ($geometryLinks % 500 === 0) {
 
         echo "Parsed "
             . $geometryLinks
             . " bus geometries...\n";
-
     }
-
 }
+
 $reader->close();
 
 if (!is_dir(dirname($output))) {
@@ -137,7 +135,7 @@ echo "======================================" . PHP_EOL;
 echo "Import complete." . PHP_EOL;
 echo "ServiceLinks scanned : " . $totalServiceLinks . PHP_EOL;
 echo "Bus ServiceLinks     : " . $busLinks . PHP_EOL;
-echo "Routes exported      : " . count($routes) . PHP_EOL;
+echo "Geometry exported    : " . count($routes) . PHP_EOL;
 echo "Saved to:" . PHP_EOL;
 echo $output . PHP_EOL;
 echo "======================================" . PHP_EOL;

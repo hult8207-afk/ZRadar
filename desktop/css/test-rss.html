@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>RSS Test</title>
+</head>
+<body>
+
+<h1>Testing Police RSS...</h1>
+
+<pre id="output">Loading...</pre>
+
+<script>
+
+fetch("https://polisen.se/aktuellt/rss/jamtland/handelser-rss---jamtland/")
+.then(r => r.text())
+.then(data => {
+
+    document.getElementById("output").textContent =
+        data.substring(0,1000);
+
+})
+.catch(err => {
+
+    document.getElementById("output").textContent =
+        err;
+
+});
+
+</script>
+
+</body>
+</html>

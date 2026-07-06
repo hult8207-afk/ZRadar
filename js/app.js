@@ -182,6 +182,10 @@ const layers = {
 
     busRoutes: L.layerGroup(),
 
+    restAreas: L.layerGroup(),
+
+    cameras: L.layerGroup(),
+
     police: L.layerGroup(),
 
     weather: L.layerGroup(),
@@ -223,24 +227,42 @@ async function loadBusStops() {
 
         console.log("Loaded", stops.length, "bus stops");
 
-       layers.busStops.addTo(map);
+    
 
         stops.forEach(stop => {
 
-            L.circleMarker(
-                [stop.lat, stop.lon],
-                {
-                    radius: 3,
-                    color: "#0057b8",
-                    fillColor: "#0099ff",
-                    fillOpacity: 0.9,
-                    weight: 1
-                }
-            )
-            .bindPopup(`
-                <b>🚌 ${stop.name}</b><br>
-                ${stop.mode}
-            `)
+      L.marker(
+    [stop.lat, stop.lon],
+    {
+        icon: L.divIcon({
+            className: "bus-stop-icon",
+            html: `
+                <div style="
+                    width:22px;
+                    height:22px;
+                    background:#0057b8;
+                    border:2px solid white;
+                    border-radius:50%;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-size:13px;
+                    box-shadow:0 1px 4px rgba(0,0,0,.35);
+                ">
+                    🚌
+                </div>
+            `,
+            iconSize: [22,22],
+            iconAnchor: [11,11]
+        })
+    }
+)
+        .bindPopup(`
+    <b>🚌 ${stop.name}</b>
+    <hr>
+    <b>Typ:</b> ${stop.mode}<br>
+    <i>Avgångstider kommer i en senare version.</i>
+`)
             .addTo(layers.busStops);
 
         });
@@ -275,21 +297,32 @@ async function loadBusRoutes() {
             "bus route segments"
         );
 
-        layers.busRoutes.addTo(map);
+        
 
-        routes.forEach(route => {
+       const routeColours = [
+    "#e53935", // Röd
+    "#1e88e5", // Blå
+    "#43a047", // Grön
+    "#fb8c00", // Orange
+    "#8e24aa", // Lila
+    "#00acc1", // Turkos
+    "#6d4c41", // Brun
+    "#3949ab", // Indigo
+    "#d81b60", // Rosa
+    "#7cb342"  // Lime
+];
 
-            L.polyline(route.points, {
+routes.forEach((route, index) => {
 
-                color: "#1976d2",
+    const line = L.polyline(route.points, {
+        color: routeColours[index % routeColours.length],
+        weight: 2,
+        opacity: 0.55
+    });
 
-                weight: 2,
+    line.addTo(layers.busRoutes);
 
-                opacity: 0.55
-
-            }).addTo(layers.busRoutes);
-
-        });
+});
 
     }
 
@@ -305,6 +338,175 @@ async function loadBusRoutes() {
 }
 
 loadBusRoutes();
+
+// =========================
+// TRAFIKVERKET - REST AREAS
+// =========================
+
+async function loadRestAreas() {
+
+    try {
+
+        const response =
+            await fetch("data/trafikverket/restareas.json");
+
+        const restAreas =
+            await response.json();
+
+        console.log(
+            "Loaded",
+            restAreas.length,
+            "rest areas"
+        );
+
+        
+
+        restAreas.forEach(area => {
+
+            L.circleMarker(
+
+                [area.lat, area.lon],
+
+                {
+
+                    radius: 6,
+
+                    color: "#2e7d32",
+
+                    fillColor: "#66bb6a",
+
+                    fillOpacity: 0.9,
+
+                    weight: 1
+
+                }
+
+            )
+
+            .bindPopup(`
+
+<b>🚻 ${area.name}</b><br>
+
+🚗 Personbilar: ${area.cars}<br>
+
+🚛 Lastbilar: ${area.trucks}<br>
+
+🚽 Toaletter: ${area.toilets}<br>
+
+♿ HCP-toaletter: ${area.accessible_toilets}<br>
+
+🛝 Lekplats: ${area.playground ? "Ja" : "Nej"}<br>
+
+🚌 Bussparkering: ${area.bus_parking ? "Ja" : "Nej"}<br>
+
+🚐 Latrintömning: ${area.camper_dump ? "Ja" : "Nej"}
+
+`)
+
+            .addTo(layers.restAreas);
+
+        });
+
+    }
+
+    catch(error){
+
+        console.error(
+
+            "Could not load rest areas",
+
+            error
+
+        );
+
+    }
+
+}
+
+loadRestAreas();
+
+// =========================
+// TRAFIKVERKET - CAMERAS
+// =========================
+
+async function loadCameras() {
+
+    try {
+
+        const response =
+            await fetch("data/trafikverket/cameras.json");
+
+        const cameras =
+            await response.json();
+
+        console.log(
+            "Loaded",
+            cameras.length,
+            "cameras"
+        );
+
+        
+
+        cameras.forEach(camera => {
+
+            L.circleMarker(
+
+                [camera.lat, camera.lon],
+
+                {
+
+                    radius: 5,
+
+                    color: "#222",
+
+                    fillColor: "#ffffff",
+
+                    fillOpacity: 1,
+
+                    weight: 2
+
+                }
+
+            )
+
+            .bindPopup(`
+
+<b>📷 ${camera.name}</b><br><br>
+
+<img
+src="${camera.thumbnail}"
+style="width:300px;border-radius:6px;"><br><br>
+
+<b>Beskrivning:</b><br>
+${camera.description}<br><br>
+
+<b>Senast uppdaterad:</b><br>
+${camera.photoTime}<br><br>
+
+<a href="${camera.fullsize}" target="_blank">
+Visa fullstor bild
+</a>
+
+`)
+
+            .addTo(layers.cameras);
+
+        });
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Could not load cameras",
+            error
+        );
+
+    }
+
+}
+
+loadCameras();
 // =========================
 // POLICE
 // =========================
@@ -384,3 +586,23 @@ async function loadPolice() {
 }
 
 loadPolice();
+
+// Initial visible layers
+
+layers.busStops.addTo(map);
+layers.busRoutes.addTo(map);
+layers.restAreas.addTo(map);
+layers.cameras.addTo(map);
+
+const layerButton = document.getElementById("layer-toggle");
+const layerPanel = document.getElementById("layer-panel");
+
+console.log(layerButton);
+console.log(layerPanel);
+
+layerButton.onclick = function () {
+
+
+    layerPanel.classList.toggle("open");
+
+};
