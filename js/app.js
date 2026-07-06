@@ -286,15 +286,34 @@ async function loadBusRoutes() {
 
     try {
 
-        const response =
+        const routesResponse =
             await fetch("data/netex/generated/routes.json");
 
-        const routes = await response.json();
+        const routeSegments = await routesResponse.json();
+
+        const geometryLookup = {};
+
+        routeSegments.forEach(segment => {
+
+            geometryLookup[segment.id] = segment.points;
+
+        });
+
+        const busLinesResponse =
+            await fetch("data/netex/generated/buslines.json");
+
+        const busLines = await busLinesResponse.json();
 
         console.log(
             "Loaded",
-            routes.length,
-            "bus route segments"
+            routeSegments.length,
+            "ServiceLink geometries"
+        );
+
+        console.log(
+            "Loaded",
+            busLines.length,
+            "bus lines"
         );
 
         
@@ -312,17 +331,86 @@ async function loadBusRoutes() {
     "#7cb342"  // Lime
 ];
 
-routes.forEach((route, index) => {
+        function colourForPublicCode(publicCode) {
 
-    const line = L.polyline(route.points, {
-        color: routeColours[index % routeColours.length],
-        weight: 2,
-        opacity: 0.55
-    });
+            let hash = 0;
 
-    line.addTo(layers.busRoutes);
+            for (let i = 0; i < publicCode.length; i++) {
 
-});
+                hash =
+                    ((hash << 5) - hash) +
+                    publicCode.charCodeAt(i);
+
+                hash |= 0;
+
+            }
+
+            return routeColours[
+                Math.abs(hash) % routeColours.length
+            ];
+
+        }
+
+        function appendSegment(points, segment) {
+
+            if (!segment || segment.length === 0) {
+                return;
+            }
+
+            const nextSegment = segment.slice();
+
+            if (
+                points.length > 0 &&
+                nextSegment.length > 0 &&
+                points[points.length - 1][0] === nextSegment[0][0] &&
+                points[points.length - 1][1] === nextSegment[0][1]
+            ) {
+
+                nextSegment.shift();
+
+            }
+
+            points.push(...nextSegment);
+
+        }
+
+        busLines.forEach(busLine => {
+
+            const colour =
+                colourForPublicCode(busLine.publicCode || busLine.id);
+
+            busLine.routes.forEach(route => {
+
+                const points = [];
+
+                route.serviceLinks.forEach(serviceLinkId => {
+
+                    appendSegment(
+                        points,
+                        geometryLookup[serviceLinkId]
+                    );
+
+                });
+
+                if (points.length < 2) {
+                    return;
+                }
+
+                L.polyline(points, {
+                    color: colour,
+                    weight: 3,
+                    opacity: 0.65
+                })
+                .bindPopup(`
+                    <b>Busslinje ${busLine.publicCode}</b><br>
+                    ${busLine.name}<br>
+                    <small>${route.routeId}</small>
+                `)
+                .addTo(layers.busRoutes);
+
+            });
+
+        });
 
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-header("Content-Type: text/plain");
+header("Content-Type: text/plain; charset=utf-8");
 
 set_time_limit(0);
 
@@ -12,41 +12,46 @@ if (!file_exists($routesFile)) {
     die("routes.json not found.\nRun import_routes.php first.\n");
 }
 
-echo "=====================================\n";
-echo "ZRadar Bus Line Importer\n";
-echo "=====================================\n\n";
-
-echo "Loading geometry...\n";
-
-$routeGeometry = json_decode(
-    file_get_contents($routesFile),
-    true
-);
-
-if (!$routeGeometry) {
-    die("Unable to load routes.json\n");
+if (!is_dir($netexFolder)) {
+    die("NeTEx extracted folder not found.\n");
 }
+
+echo "=====================================\n";
+echo "ZRadar Bus Line Importer - Build 015\n";
+echo "=====================================\n\n";
 
 /*
 |--------------------------------------------------------------------------
 | Build ServiceLink lookup
 |--------------------------------------------------------------------------
+|
+| routes.json contains geometry, but buslines.json must not. Scan the file
+| line by line and keep only ServiceLink IDs so memory stays predictable.
+|
 */
+
+echo "Loading ServiceLink lookup...\n";
 
 $geometryLookup = [];
+$handle = fopen($routesFile, "r");
 
-foreach ($routeGeometry as $segment) {
-
-    $geometryLookup[$segment["id"]] = $segment;
+if (!$handle) {
+    die("Unable to open routes.json\n");
 }
 
-echo "Loaded " . count($geometryLookup) . " ServiceLinks\n";
+while (($line = fgets($handle)) !== false) {
+    if (preg_match('/"id"\s*:\s*"([^"]+)"/', $line, $match)) {
+        $geometryLookup[$match[1]] = true;
+    }
+}
 
-/*
-|--------------------------------------------------------------------------
-| Find all line files
-|--------------------------------------------------------------------------
-*/
+fclose($handle);
+
+if (empty($geometryLookup)) {
+    die("No ServiceLink IDs found in routes.json\n");
+}
+
+echo "Loaded " . count($geometryLookup) . " ServiceLink IDs\n";
 
 $files = glob($netexFolder . "/line_*.xml");
 
@@ -55,77 +60,91 @@ sort($files);
 echo "Found " . count($files) . " line files\n\n";
 
 $busLines = [];
+$totalRouteVariants = 0;
+$skippedWithoutLinks = 0;
+$skippedWithoutGeometry = 0;
 
-$totalRoutes = 0;
+function readElement(XMLReader $reader): ?SimpleXMLElement
+{
+    $xml = $reader->readOuterXML();
+
+    if ($xml === "") {
+        return null;
+    }
+
+    $element = simplexml_load_string($xml);
+
+    return $element ?: null;
+}
 
 foreach ($files as $file) {
-
     echo "Reading " . basename($file) . "\n";
 
-    $xml = simplexml_load_file($file);
+    $reader = new XMLReader();
 
-    if (!$xml) {
+    if (!$reader->open($file)) {
+        echo "  Unable to open file, skipped.\n";
         continue;
     }
 
-    $serviceFrame =
-        $xml
-        ->dataObjects
-        ->CompositeFrame
-        ->frames
-        ->ServiceFrame;
-
-    /*
-    |--------------------------------------------------------------------------
-    | Read all lines
-    |--------------------------------------------------------------------------
-    */
-
     $lines = [];
-
-    foreach ($serviceFrame->lines->Line as $line) {
-
-        $id = (string)$line["id"];
-
-        $lines[$id] = [
-
-            "id" => $id,
-
-            "publicCode" => (string)$line->PublicCode,
-
-            "name" => (string)$line->Name,
-
-            "transportMode" => (string)$line->TransportMode,
-
-            "routes" => []
-
-        ];
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Route -> Line lookup
-    |--------------------------------------------------------------------------
-    */
-
     $routeToLine = [];
 
-    foreach ($serviceFrame->routes->Route as $route) {
+    while ($reader->read()) {
+        if ($reader->nodeType !== XMLReader::ELEMENT) {
+            continue;
+        }
 
-        $routeId = (string)$route["id"];
+        if ($reader->localName === "Line") {
+            $line = readElement($reader);
 
-        $lineRef = (string)$route->LineRef["ref"];
+            if (!$line) {
+                continue;
+            }
 
-        $routeToLine[$routeId] = $lineRef;
-    }
+            $id = (string)$line["id"];
 
-    /*
-    |--------------------------------------------------------------------------
-    | JourneyPatterns
-    |--------------------------------------------------------------------------
-    */
+            $lines[$id] = [
+                "id" => $id,
+                "publicCode" => (string)$line->PublicCode,
+                "name" => (string)$line->Name,
+                "routes" => []
+            ];
 
-    foreach ($serviceFrame->journeyPatterns->JourneyPattern as $pattern) {
+            continue;
+        }
+
+        if ($reader->localName === "Route") {
+            $route = readElement($reader);
+
+            if (!$route) {
+                continue;
+            }
+
+            $routeId = (string)$route["id"];
+            $lineRef = (string)$route->LineRef["ref"];
+
+            if ($routeId !== "" && $lineRef !== "") {
+                $routeToLine[$routeId] = $lineRef;
+            }
+
+            continue;
+        }
+
+        if ($reader->localName !== "JourneyPattern") {
+            continue;
+        }
+
+        $pattern = readElement($reader);
+
+        if (!$pattern) {
+            continue;
+        }
+
+        if (!isset($pattern->linksInSequence)) {
+            $skippedWithoutLinks++;
+            continue;
+        }
 
         $routeRef = (string)$pattern->RouteRef["ref"];
 
@@ -139,128 +158,64 @@ foreach ($files as $file) {
             continue;
         }
 
-        $points = [];
+        $serviceLinks = [];
 
-        foreach (
-            $pattern
-            ->linksInSequence
-            ->ServiceLinkInJourneyPattern as $link
-        ) {
+        foreach ($pattern->linksInSequence->ServiceLinkInJourneyPattern as $link) {
+            $serviceLinkId = (string)$link->ServiceLinkRef["ref"];
 
-            $serviceLink =
-                (string)$link
-                ->ServiceLinkRef["ref"];
-
-            if (!isset($geometryLookup[$serviceLink])) {
+            if ($serviceLinkId === "" || !isset($geometryLookup[$serviceLinkId])) {
                 continue;
             }
 
-            $geometry =
-                $geometryLookup[$serviceLink]["points"];
-                            /*
-            |--------------------------------------------------------------------------
-            | Merge geometry
-            |--------------------------------------------------------------------------
-            */
-
-            if (empty($points)) {
-
-                $points = $geometry;
-
-            } else {
-
-                /*
-                 * Avoid duplicate coordinate where two
-                 * ServiceLinks join.
-                 */
-
-                if (
-                    end($points) ==
-                    $geometry[0]
-                ) {
-
-                    array_shift($geometry);
-
-                }
-
-                $points = array_merge(
-                    $points,
-                    $geometry
-                );
-            }
-
+            $serviceLinks[] = $serviceLinkId;
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Store completed route
-        |--------------------------------------------------------------------------
-        */
-
-        if (count($points) > 1) {
-
-            $lines[$lineId]["routes"][] = [
-
-                "routeId" => $routeRef,
-
-                "points" => $points
-
-            ];
-
-            $totalRoutes++;
-
+        if (empty($serviceLinks)) {
+            $skippedWithoutGeometry++;
+            continue;
         }
 
+        $lines[$lineId]["routes"][] = [
+            "routeId" => $routeRef,
+            "serviceLinks" => $serviceLinks
+        ];
+
+        $totalRouteVariants++;
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Store lines
-    |--------------------------------------------------------------------------
-    */
+    $reader->close();
 
     foreach ($lines as $line) {
-
         if (!empty($line["routes"])) {
-
             $busLines[] = $line;
-
         }
-
     }
-
 }
 
 echo PHP_EOL;
-
 echo "Writing buslines.json..." . PHP_EOL;
 
 if (!is_dir(dirname($outputFile))) {
-
     mkdir(dirname($outputFile), 0777, true);
-
 }
 
 file_put_contents(
-
     $outputFile,
-
     json_encode(
-
         $busLines,
-
         JSON_PRETTY_PRINT |
-        JSON_UNESCAPED_UNICODE
-
+        JSON_UNESCAPED_UNICODE |
+        JSON_UNESCAPED_SLASHES
     )
-
 );
 
 echo PHP_EOL;
 echo "======================================" . PHP_EOL;
 echo "Import complete." . PHP_EOL;
-echo "Bus lines      : " . count($busLines) . PHP_EOL;
-echo "Route variants : " . $totalRoutes . PHP_EOL;
+echo "Bus lines                 : " . count($busLines) . PHP_EOL;
+echo "Route variants            : " . $totalRouteVariants . PHP_EOL;
+echo "Skipped without links     : " . $skippedWithoutLinks . PHP_EOL;
+echo "Skipped without geometry  : " . $skippedWithoutGeometry . PHP_EOL;
 echo "Saved to:" . PHP_EOL;
 echo $outputFile . PHP_EOL;
 echo "======================================" . PHP_EOL;
