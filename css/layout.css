@@ -84,6 +84,108 @@ main{
 
     padding:16px;
 
+    overflow:hidden;
+
+}
+
+#context-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+#context-title{
+
+    margin:0 0 12px 0;
+
+}
+
+#context-content{
+
+    overflow:auto;
+
+    padding-right:4px;
+
+}
+
+.context-empty,
+.context-muted{
+
+    color:#666;
+
+    font-size:14px;
+
+    line-height:1.4;
+
+}
+
+.context-kicker{
+
+    color:#005293;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:4px;
+
+}
+
+.context-heading{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+}
+
+.departure-group{
+
+    padding:12px 0;
+
+    border-top:1px solid #ececec;
+
+}
+
+.departure-group:first-of-type{
+
+    border-top:none;
+
+    padding-top:0;
+
+}
+
+.departure-line{
+
+    color:#005293;
+
+    font-weight:700;
+
+    margin-bottom:4px;
+
+}
+
+.departure-name,
+.departure-headsign{
+
+    font-size:13px;
+
+    line-height:1.35;
+
+}
+
+.departure-times{
+
+    margin-top:8px;
+
+    font-weight:600;
+
+    line-height:1.5;
+
 }
 
 

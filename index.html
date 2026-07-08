@@ -128,7 +128,6 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
         <input
             type="checkbox"
-            checked
             onchange="toggleLayer('busStops')">
 
         Busshållplatser
@@ -204,9 +203,17 @@ Trafikkameror
 
     </section>
 
-    <aside class="right-panel">
+    <aside class="right-panel" id="context-panel">
 
-        <h2>Just nu</h2>
+        <h2 id="context-title">Just nu</h2>
+
+        <div id="context-content">
+
+            <p class="context-empty">
+                Välj något på kartan
+            </p>
+
+        </div>
 
     </aside>
 

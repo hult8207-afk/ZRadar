@@ -158,15 +158,77 @@ function hideLayer(name){
 
 }
 
+let busStopsLoaded = false;
+let busStopData = [];
+let busStopMarkers = {};
+
+const busStopMinZoom = 12;
+const stopDepartureCache = {};
+
+const contextPanelTitle =
+    document.getElementById("context-title");
+
+const contextPanelContent =
+    document.getElementById("context-content");
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+function departureFilenameForStop(stopId) {
+
+    return "stop_" +
+        String(stopId).replace(/[^A-Za-z0-9_-]/g, "_") +
+        ".json";
+
+}
+
+function setContextPanel(context) {
+
+    if (!contextPanelTitle || !contextPanelContent) {
+        return;
+    }
+
+    contextPanelTitle.textContent =
+        context.title || "Just nu";
+
+    contextPanelContent.innerHTML =
+        context.html || `
+            <p class="context-empty">
+                Välj något på kartan
+            </p>
+        `;
+
+}
+
 function toggleLayer(name){
 
     if(map.hasLayer(layers[name])){
 
         map.removeLayer(layers[name]);
 
+        if(name === "busStops"){
+
+            clearVisibleBusStops();
+
+        }
+
     }else{
 
         map.addLayer(layers[name]);
+
+        if(name === "busStops"){
+
+            loadBusStops();
+
+        }
 
     }
 
@@ -202,6 +264,10 @@ const layers = {
 
 const map = L.map("map").setView([63.1767, 14.6361], 8);
 
+const busRouteRenderer = L.canvas({
+    padding: 0.5
+});
+
 L.tileLayer(
     "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
@@ -217,9 +283,15 @@ L.marker([63.1767, 14.6361])
 // TRANSPORT - BUS STOPS
 // =========================
 
-async function loadBusStops() {
+async function loadBusStopsLegacy() {
 
     try {
+
+        if (busStopsLoaded) {
+            return;
+        }
+
+        busStopsLoaded = true;
 
         const response = await fetch("data/netex/generated/stops.json");
 
@@ -271,18 +343,269 @@ async function loadBusStops() {
 
     catch(error){
 
+        busStopsLoaded = false;
+
         console.error("Could not load bus stops", error);
 
     }
 
 }
 
-loadBusStops();
+function clearVisibleBusStops() {
+
+    Object.values(busStopMarkers).forEach(marker => {
+
+        layers.busStops.removeLayer(marker);
+
+    });
+
+    busStopMarkers = {};
+
+}
+
+function renderVisibleBusStops() {
+
+    if (!map.hasLayer(layers.busStops)) {
+        return;
+    }
+
+    if (map.getZoom() < busStopMinZoom) {
+
+        clearVisibleBusStops();
+
+        return;
+
+    }
+
+    const bounds =
+        map.getBounds().pad(0.1);
+
+    const visibleStopIds = {};
+
+    busStopData.forEach(stop => {
+
+        if (!bounds.contains([stop.lat, stop.lon])) {
+            return;
+        }
+
+        visibleStopIds[stop.id] = true;
+
+        if (busStopMarkers[stop.id]) {
+            return;
+        }
+
+        const marker = L.circleMarker(
+            [stop.lat, stop.lon],
+            {
+                radius: 3,
+                color: "#0057b8",
+                weight: 1,
+                opacity: 0.55,
+                fillColor: "#0057b8",
+                fillOpacity: 0.35
+            }
+        )
+        .bindPopup(
+            busStopPopupHtml(stop),
+            {
+                autoPan: false
+            }
+        );
+
+        marker.on("click", () => {
+
+            showBusStopContext(stop);
+
+        });
+
+        busStopMarkers[stop.id] = marker;
+        layers.busStops.addLayer(marker);
+
+    });
+
+    Object.keys(busStopMarkers).forEach(stopId => {
+
+        if (visibleStopIds[stopId]) {
+            return;
+        }
+
+        layers.busStops.removeLayer(busStopMarkers[stopId]);
+        delete busStopMarkers[stopId];
+
+    });
+
+}
+
+function busStopPopupHtml(stop) {
+
+    return `
+        <b>Hållplats</b><br>
+        ${escapeHtml(stop.name)}<br>
+        <i>Information visas i sidopanelen</i>
+    `;
+
+}
+
+function busStopContextHtml(stop, departureData) {
+
+    const groups =
+        departureData && Array.isArray(departureData.groups)
+            ? departureData.groups
+            : [];
+
+    let html = `
+        <div class="context-kicker">Hållplats</div>
+        <div class="context-heading">
+            ${escapeHtml(stop.name)}
+        </div>
+    `;
+
+    if (groups.length === 0) {
+
+        return html + `
+            <p class="context-muted">
+                Avgångar kommer senare
+            </p>
+        `;
+
+    }
+
+    return html + groups.map(group => {
+
+        const headsign =
+            group.headsign
+                ? `Mot ${escapeHtml(group.headsign)}`
+                : "";
+
+        return `
+            <div class="departure-group">
+                <div class="departure-line">
+                    Linje ${escapeHtml(group.publicCode)}
+                </div>
+                <div class="departure-name">
+                    ${escapeHtml(group.displayName || "")}
+                </div>
+                <div class="departure-headsign">
+                    ${headsign}
+                </div>
+                <div class="departure-times">
+                    ${group.departures.map(escapeHtml).join("<br>")}
+                </div>
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+async function fetchStopDepartures(stop) {
+
+    if (stopDepartureCache[stop.id]) {
+        return stopDepartureCache[stop.id];
+    }
+
+    try {
+
+        const filename =
+            departureFilenameForStop(stop.id);
+
+        const response =
+            await fetch(
+                "data/netex/generated/departures/" + filename
+            );
+
+        if (!response.ok) {
+            return null;
+        }
+
+        const departureData =
+            await response.json();
+
+        stopDepartureCache[stop.id] = departureData;
+
+        return departureData;
+
+    } catch (error) {
+
+        console.error(
+            "Could not load stop departures",
+            error
+        );
+
+        return null;
+
+    }
+
+}
+
+async function showBusStopContext(stop) {
+
+    setContextPanel({
+        title: "Hållplats",
+        html: `
+            <div class="context-kicker">Hållplats</div>
+            <div class="context-heading">
+                ${escapeHtml(stop.name)}
+            </div>
+            <p class="context-muted">
+                Laddar avgångar...
+            </p>
+        `
+    });
+
+    const departureData =
+        await fetchStopDepartures(stop);
+
+    setContextPanel({
+        title: "Hållplats",
+        html: busStopContextHtml(stop, departureData)
+    });
+
+}
+
+async function loadBusStops() {
+
+    try {
+
+        if (!busStopsLoaded) {
+
+            busStopsLoaded = true;
+
+            const response =
+                await fetch("data/netex/generated/stops.json");
+
+            busStopData =
+                await response.json();
+
+            console.log(
+                "Loaded",
+                busStopData.length,
+                "bus stops"
+            );
+
+        }
+
+        renderVisibleBusStops();
+
+    }
+
+    catch(error){
+
+        busStopsLoaded = false;
+
+        console.error("Could not load bus stops", error);
+
+    }
+
+}
+
+map.on("zoomend moveend", renderVisibleBusStops);
+
 // =========================
 // TRANSPORT - BUS ROUTES
 // =========================
 
-async function loadBusRoutes() {
+async function loadBusRoutesLegacy() {
 
     try {
 
@@ -331,6 +654,99 @@ async function loadBusRoutes() {
     "#7cb342"  // Lime
 ];
 
+        const busRoutePolylines = [];
+        const busRouteGroups = {};
+        let selectedPublicCode = null;
+        let busRoutesAreFaded = false;
+
+        const normalBusRouteStyle = {
+            weight: 3,
+            opacity: 0.28
+        };
+
+        const fadedBusRouteStyle = {
+            weight: 2,
+            opacity: 0.08
+        };
+
+        const selectedBusRouteStyle = {
+            weight: 6,
+            opacity: 0.95
+        };
+
+        function styleBusRoutes(items, style, bringToFront) {
+
+            items.forEach(item => {
+
+                item.polyline.setStyle(style);
+
+                if (bringToFront) {
+
+                    item.polyline.bringToFront();
+
+                }
+
+            });
+
+        }
+
+        function resetBusRouteStyles() {
+
+            if (!busRoutesAreFaded && selectedPublicCode === null) {
+                return;
+            }
+
+            selectedPublicCode = null;
+            busRoutesAreFaded = false;
+
+            styleBusRoutes(
+                busRoutePolylines,
+                normalBusRouteStyle,
+                false
+            );
+
+        }
+
+        function selectBusRoute(publicCode) {
+
+            if (!busRoutesAreFaded) {
+
+                busRoutePolylines.forEach(item => {
+
+                    if (item.publicCode !== publicCode) {
+
+                        item.polyline.setStyle(fadedBusRouteStyle);
+
+                    }
+
+                });
+
+                busRoutesAreFaded = true;
+
+            } else if (
+                selectedPublicCode !== null &&
+                selectedPublicCode !== publicCode &&
+                busRouteGroups[selectedPublicCode]
+            ) {
+
+                styleBusRoutes(
+                    busRouteGroups[selectedPublicCode],
+                    fadedBusRouteStyle,
+                    false
+                );
+
+            }
+
+            selectedPublicCode = publicCode;
+
+            styleBusRoutes(
+                busRouteGroups[publicCode] || [],
+                selectedBusRouteStyle,
+                true
+            );
+
+        }
+
         function colourForPublicCode(publicCode) {
 
             let hash = 0;
@@ -376,8 +792,20 @@ async function loadBusRoutes() {
 
         busLines.forEach(busLine => {
 
+            const publicCode =
+                busLine.publicCode || busLine.id;
+
             const colour =
-                colourForPublicCode(busLine.publicCode || busLine.id);
+                colourForPublicCode(publicCode);
+
+            const routeVariantCount =
+                busLine.routes.length;
+
+            if (!busRouteGroups[publicCode]) {
+
+                busRouteGroups[publicCode] = [];
+
+            }
 
             busLine.routes.forEach(route => {
 
@@ -396,19 +824,447 @@ async function loadBusRoutes() {
                     return;
                 }
 
-                L.polyline(points, {
+                const routeLine = L.polyline(points, {
                     color: colour,
                     weight: 3,
-                    opacity: 0.65
+                    opacity: 0.65,
+                    renderer: busRouteRenderer,
+                    smoothFactor: 2,
+                    bubblingMouseEvents: false
                 })
                 .bindPopup(`
-                    <b>Busslinje ${busLine.publicCode}</b><br>
-                    ${busLine.name}<br>
-                    <small>${route.routeId}</small>
+                    <b>Busslinje ${publicCode}</b><br>
+                    ${busLine.name}
                 `)
                 .addTo(layers.busRoutes);
 
+                const routeItem = {
+                    publicCode: publicCode,
+                    polyline: routeLine
+                };
+
+                busRoutePolylines.push(routeItem);
+
+                busRouteGroups[publicCode].push(routeItem);
+
+                routeLine.on("click", event => {
+
+                    if (event.originalEvent) {
+
+                        L.DomEvent.stopPropagation(event.originalEvent);
+
+                    }
+
+                    selectBusRoute(publicCode);
+
+                });
+
+                routeLine.on("mouseover", () => {
+
+                    map.getContainer().style.cursor = "pointer";
+
+                });
+
+                routeLine.on("mouseout", () => {
+
+                    map.getContainer().style.cursor = "";
+
+                });
+
             });
+
+        });
+
+        map.on("click", resetBusRouteStyles);
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Could not load bus routes",
+            error
+        );
+
+    }
+
+}
+
+async function loadBusRoutes() {
+
+    try {
+
+        const routeSegmentsResponse =
+            await fetch("data/netex/generated/routes.json");
+
+        const routeSegments = await routeSegmentsResponse.json();
+        const geometryLookup = {};
+
+        routeSegments.forEach(segment => {
+
+            geometryLookup[segment.id] = segment.points;
+
+        });
+
+        const busLinesResponse =
+            await fetch("data/netex/generated/buslines.json");
+
+        const busLines = await busLinesResponse.json();
+
+        const routeColours = [
+            "#e53935",
+            "#1e88e5",
+            "#43a047",
+            "#fb8c00",
+            "#8e24aa",
+            "#00acc1",
+            "#6d4c41",
+            "#3949ab",
+            "#d81b60",
+            "#7cb342"
+        ];
+
+        const normalBusRouteStyle = {
+            weight: 3,
+            opacity: 0.28
+        };
+
+        const fadedBusRouteStyle = {
+            weight: 2,
+            opacity: 0.08
+        };
+
+        const selectedBusRouteStyle = {
+            weight: 6,
+            opacity: 0.95
+        };
+
+        const busRouteGroups = {};
+        let selectedPublicCode = null;
+
+        function colourForPublicCode(publicCode) {
+
+            let hash = 0;
+
+            for (let i = 0; i < publicCode.length; i++) {
+
+                hash =
+                    ((hash << 5) - hash) +
+                    publicCode.charCodeAt(i);
+
+                hash |= 0;
+
+            }
+
+            return routeColours[
+                Math.abs(hash) % routeColours.length
+            ];
+
+        }
+
+        function appendSegment(points, segment) {
+
+            if (!segment || segment.length === 0) {
+                return;
+            }
+
+            const nextSegment = segment.slice();
+
+            if (
+                points.length > 0 &&
+                nextSegment.length > 0 &&
+                points[points.length - 1][0] === nextSegment[0][0] &&
+                points[points.length - 1][1] === nextSegment[0][1]
+            ) {
+
+                nextSegment.shift();
+
+            }
+
+            points.push(...nextSegment);
+
+        }
+
+        function routePoints(route) {
+
+            if (route.points) {
+                return route.points;
+            }
+
+            const points = [];
+
+            route.serviceLinks.forEach(serviceLinkId => {
+
+                appendSegment(points, geometryLookup[serviceLinkId]);
+
+            });
+
+            route.points = points;
+
+            return points;
+
+        }
+
+        function routePopupHtml(group) {
+
+            return `
+                <b>Busslinje ${group.publicCode}</b><br>
+                ${group.name}
+            `;
+
+        }
+
+        function showRoutePopup(group, latlng) {
+
+            L.popup()
+                .setLatLng(latlng)
+                .setContent(routePopupHtml(group))
+                .openOn(map);
+
+        }
+
+        function makeRouteLine(group, route, points) {
+
+            const routeLine = L.polyline(points, {
+                color: group.colour,
+                weight: 3,
+                opacity: 0.65,
+                renderer: busRouteRenderer,
+                smoothFactor: 2,
+                bubblingMouseEvents: false
+            });
+
+            routeLine.on("click", event => {
+
+                if (event.originalEvent) {
+
+                    L.DomEvent.stopPropagation(event.originalEvent);
+
+                }
+
+                selectedPublicCode = group.publicCode;
+                renderBusRoutes();
+                showRoutePopup(group, event.latlng);
+
+            });
+
+            routeLine.on("mouseover", () => {
+
+                map.getContainer().style.cursor = "pointer";
+
+            });
+
+            routeLine.on("mouseout", () => {
+
+                map.getContainer().style.cursor = "";
+
+            });
+
+            return routeLine;
+
+        }
+
+        function addLine(polyline) {
+
+            if (!layers.busRoutes.hasLayer(polyline)) {
+
+                layers.busRoutes.addLayer(polyline);
+
+            }
+
+        }
+
+        function removeLine(polyline) {
+
+            if (polyline && layers.busRoutes.hasLayer(polyline)) {
+
+                layers.busRoutes.removeLayer(polyline);
+
+            }
+
+        }
+
+        function setRouteStyle(polyline, style, bringToFront) {
+
+            polyline.setStyle(style);
+
+            if (bringToFront) {
+
+                polyline.bringToFront();
+
+            }
+
+        }
+
+        function ensureOverviewLine(group) {
+
+            if (group.overviewLine) {
+                return group.overviewLine;
+            }
+
+            group.overviewLine =
+                makeRouteLine(
+                    group,
+                    group.representativeRoute,
+                    routePoints(group.representativeRoute)
+                );
+
+            group.overviewBounds =
+                group.overviewLine.getBounds();
+
+            return group.overviewLine;
+
+        }
+
+        function ensureVariantLine(group, route) {
+
+            if (route.polyline) {
+                return route.polyline;
+            }
+
+            route.polyline =
+                makeRouteLine(
+                    group,
+                    route,
+                    routePoints(route)
+                );
+
+            return route.polyline;
+
+        }
+
+        function showOverviewLine(group, style) {
+
+            const overviewLine = ensureOverviewLine(group);
+
+            addLine(overviewLine);
+            setRouteStyle(overviewLine, style, false);
+
+            group.routes.forEach(route => {
+
+                removeLine(route.polyline);
+
+            });
+
+        }
+
+        function showVariantLines(group, style, bringToFront) {
+
+            removeLine(group.overviewLine);
+
+            group.routes.forEach(route => {
+
+                const routeLine =
+                    ensureVariantLine(group, route);
+
+                addLine(routeLine);
+                setRouteStyle(routeLine, style, bringToFront);
+
+            });
+
+        }
+
+        function groupIntersectsViewport(group, viewportBounds) {
+
+            const overviewLine =
+                ensureOverviewLine(group);
+
+            if (!group.overviewBounds) {
+
+                group.overviewBounds =
+                    overviewLine.getBounds();
+
+            }
+
+            return viewportBounds.intersects(group.overviewBounds);
+
+        }
+
+        function renderBusRoutes() {
+
+            Object.values(busRouteGroups).forEach(group => {
+
+                const selected =
+                    group.publicCode === selectedPublicCode;
+
+                const shouldShowVariants =
+                    selected;
+
+                const style =
+                    selectedPublicCode === null
+                        ? normalBusRouteStyle
+                        : selected
+                            ? selectedBusRouteStyle
+                            : fadedBusRouteStyle;
+
+                if (shouldShowVariants) {
+
+                    showVariantLines(group, style, selected);
+
+                } else {
+
+                    showOverviewLine(group, style);
+
+                }
+
+            });
+
+        }
+
+        busLines.forEach(busLine => {
+
+            const publicCode =
+                busLine.publicCode || busLine.id;
+
+            const representativeRoute =
+                busLine.routes.reduce((bestRoute, route) => {
+
+                    if (
+                        !bestRoute ||
+                        route.serviceLinks.length >
+                        bestRoute.serviceLinks.length
+                    ) {
+
+                        return route;
+
+                    }
+
+                    return bestRoute;
+
+                }, null);
+
+            if (!representativeRoute) {
+                return;
+            }
+
+            busRouteGroups[publicCode] = {
+                publicCode: publicCode,
+                name: busLine.name,
+                colour: colourForPublicCode(publicCode),
+                routes: busLine.routes,
+                representativeRoute: representativeRoute,
+                overviewLine: null,
+                overviewBounds: null
+            };
+
+        });
+
+        console.log(
+            "Loaded",
+            Object.keys(busRouteGroups).length,
+            "bus lines"
+        );
+
+        renderBusRoutes();
+
+        map.on("click", () => {
+
+            if (selectedPublicCode === null) {
+                return;
+            }
+
+            selectedPublicCode = null;
+            renderBusRoutes();
 
         });
 
@@ -677,7 +1533,6 @@ loadPolice();
 
 // Initial visible layers
 
-layers.busStops.addTo(map);
 layers.busRoutes.addTo(map);
 layers.restAreas.addTo(map);
 layers.cameras.addTo(map);
