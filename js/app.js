@@ -171,6 +171,14 @@ const contextPanelTitle =
 const contextPanelContent =
     document.getElementById("context-content");
 
+let jobTechData = null;
+let jobTechLoadPromise = null;
+const jobFilterState = {
+    query: "",
+    municipality: "",
+    deadlineSoon: false
+};
+
 function escapeHtml(value) {
 
     return String(value)
@@ -179,6 +187,27 @@ function escapeHtml(value) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+
+}
+
+function formatDate(value) {
+
+    if (!value) {
+        return "";
+    }
+
+    const date =
+        new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleDateString("sv-SE", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
 
 }
 
@@ -207,6 +236,521 @@ function setContextPanel(context) {
         `;
 
 }
+
+const headerStatusWidgets = [
+    {
+        icon: "🏠",
+        value: "152",
+        tooltip: "Bostäder och lokala lägen",
+        title: "Bostäder",
+        content: "Demo: 152 lokala objekt kan visas här när källan är ansluten."
+    },
+    {
+        icon: "💼",
+        value: "–",
+        tooltip: "Lediga jobb i Jämtland",
+        title: "Lediga jobb",
+        type: "jobs",
+        content: "Laddar lediga jobb..."
+    },
+    {
+        icon: "🚓",
+        value: "3",
+        tooltip: "Aktuella polishändelser",
+        title: "Polis",
+        content: "Demo: 3 aktuella händelser. Kartkoppling kommer i en senare byggfas."
+    },
+    {
+        icon: "🚌",
+        value: "2",
+        tooltip: "Kollektivtrafik och störningar",
+        title: "Kollektivtrafik",
+        content: "Demo: 2 trafiklägen. Avgångar visas redan via hållplatser på kartan."
+    },
+    {
+        icon: "⚠️",
+        value: "0",
+        tooltip: "Varningar och viktiga meddelanden",
+        title: "Varningar",
+        content: "Demo: Inga aktiva varningar just nu."
+    }
+];
+
+function statusWidgetHtml(widget) {
+
+    return `
+        <button
+            class="status-widget"
+            type="button"
+            title="${escapeHtml(widget.tooltip)}"
+            aria-label="${escapeHtml(widget.tooltip)}">
+            <span class="status-widget-icon" aria-hidden="true">
+                ${escapeHtml(widget.icon)}
+            </span>
+            <span class="status-widget-value">
+                ${escapeHtml(widget.value)}
+            </span>
+        </button>
+    `;
+
+}
+
+function renderHeaderStatusWidgets() {
+
+    const container =
+        document.getElementById("status-widgets");
+
+    if (!container) {
+        return;
+    }
+
+    container.innerHTML =
+        headerStatusWidgets.map(statusWidgetHtml).join("");
+
+    Array.from(container.querySelectorAll(".status-widget"))
+        .forEach((button, index) => {
+
+            const widget =
+                headerStatusWidgets[index];
+
+            button.addEventListener("click", () => {
+
+                if (widget.type === "jobs") {
+
+                    showJobsContext();
+
+                    return;
+
+                }
+
+                setContextPanel({
+                    title: widget.title,
+                    html: `
+                        <div class="context-kicker">Status</div>
+                        <div class="context-heading">
+                            ${escapeHtml(widget.title)}
+                        </div>
+                        <p class="context-muted">
+                            ${escapeHtml(widget.content)}
+                        </p>
+                    `
+                });
+
+            });
+
+        });
+
+}
+
+renderHeaderStatusWidgets();
+
+async function loadJobTechData() {
+
+    if (jobTechData) {
+        return jobTechData;
+    }
+
+    if (!jobTechLoadPromise) {
+
+        jobTechLoadPromise =
+            fetch("data/jobtech/generated/jobs_23.json")
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Could not load JobTech data.");
+                    }
+
+                    return response.json();
+
+                })
+                .then(data => {
+
+                    jobTechData = data;
+
+                    const jobsWidget =
+                        headerStatusWidgets.find(widget =>
+                            widget.type === "jobs"
+                        );
+
+                    if (jobsWidget) {
+
+                        const jobs =
+                            Array.isArray(data.jobs)
+                                ? data.jobs
+                                : [];
+
+                        jobsWidget.value =
+                            String(data.total || jobs.length);
+
+                        jobsWidget.content =
+                            `${jobsWidget.value} lediga jobb i Jämtland.`;
+
+                        renderHeaderStatusWidgets();
+
+                    }
+
+                    return data;
+
+                })
+                .catch(error => {
+
+                    console.error("Could not load JobTech data", error);
+                    jobTechLoadPromise = null;
+
+                    throw error;
+
+                });
+
+    }
+
+    return jobTechLoadPromise;
+
+}
+
+function normalizeSearchValue(value) {
+
+    return String(value || "").toLocaleLowerCase("sv-SE");
+
+}
+
+function isJobDeadlineSoon(job) {
+
+    if (!job.deadline) {
+        return false;
+    }
+
+    const deadline =
+        new Date(job.deadline);
+
+    if (Number.isNaN(deadline.getTime())) {
+        return false;
+    }
+
+    const now =
+        new Date();
+
+    const soon =
+        new Date(now);
+
+    soon.setDate(soon.getDate() + 14);
+
+    return deadline >= now && deadline <= soon;
+
+}
+
+function jobMatchesFilters(job) {
+
+    if (
+        jobFilterState.municipality &&
+        job.municipality !== jobFilterState.municipality
+    ) {
+        return false;
+    }
+
+    if (jobFilterState.deadlineSoon && !isJobDeadlineSoon(job)) {
+        return false;
+    }
+
+    if (!jobFilterState.query) {
+        return true;
+    }
+
+    const haystack =
+        [
+            job.title,
+            job.employer,
+            job.municipality,
+            job.occupation
+        ]
+        .map(normalizeSearchValue)
+        .join(" ");
+
+    return haystack.includes(
+        normalizeSearchValue(jobFilterState.query)
+    );
+
+}
+
+function filteredJobs(jobs) {
+
+    return jobs.filter(jobMatchesFilters);
+
+}
+
+function municipalityOptions(jobs) {
+
+    const preferredMunicipalities = [
+        "Östersund",
+        "Krokom",
+        "Åre",
+        "Strömsund",
+        "Berg",
+        "Bräcke",
+        "Härjedalen",
+        "Ragunda"
+    ];
+
+    const present =
+        new Set(
+            jobs
+                .map(job => job.municipality)
+                .filter(Boolean)
+        );
+
+    return preferredMunicipalities.filter(municipality =>
+        present.has(municipality)
+    );
+
+}
+
+function jobItemHtml(job) {
+
+    const deadline =
+        formatDate(job.deadline);
+
+    return `
+        <article class="job-item">
+            <h3>${escapeHtml(job.title || "Ledigt jobb")}</h3>
+            <div class="job-meta">
+                ${escapeHtml(job.employer || "Okänd arbetsgivare")}
+            </div>
+            <div class="job-meta">
+                ${escapeHtml(job.municipality || "Jämtland")}
+            </div>
+            ${
+                deadline
+                    ? `<div class="job-deadline">
+                        Sista ansökningsdag ${escapeHtml(deadline)}
+                    </div>`
+                    : ""
+            }
+            ${
+                job.url
+                    ? `<a class="job-link"
+                          href="${escapeHtml(job.url)}"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                        Visa annons
+                    </a>`
+                    : ""
+            }
+        </article>
+    `;
+
+}
+
+function renderJobResults(data) {
+
+    const jobs =
+        data && Array.isArray(data.jobs)
+            ? data.jobs
+            : [];
+
+    const results =
+        filteredJobs(jobs);
+
+    const count =
+        document.getElementById("job-result-count");
+
+    const list =
+        document.getElementById("job-results");
+
+    if (count) {
+
+        count.textContent =
+            `${results.length} jobb`;
+
+    }
+
+    if (!list) {
+        return;
+    }
+
+    if (results.length === 0) {
+
+        list.innerHTML = `
+            <p class="context-muted">
+                Inga jobb matchar filtret.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    list.innerHTML =
+        results.map(jobItemHtml).join("");
+
+}
+
+function bindJobFilters(data) {
+
+    const searchInput =
+        document.getElementById("job-search");
+
+    const municipalitySelect =
+        document.getElementById("job-municipality");
+
+    const deadlineSoonCheckbox =
+        document.getElementById("job-deadline-soon");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", event => {
+
+            jobFilterState.query =
+                event.target.value.trim();
+
+            renderJobResults(data);
+
+        });
+
+    }
+
+    if (municipalitySelect) {
+
+        municipalitySelect.addEventListener("change", event => {
+
+            jobFilterState.municipality =
+                event.target.value;
+
+            renderJobResults(data);
+
+        });
+
+    }
+
+    if (deadlineSoonCheckbox) {
+
+        deadlineSoonCheckbox.addEventListener("change", event => {
+
+            jobFilterState.deadlineSoon =
+                event.target.checked;
+
+            renderJobResults(data);
+
+        });
+
+    }
+
+}
+
+function jobContextHtml(data) {
+
+    const jobs =
+        data && Array.isArray(data.jobs)
+            ? data.jobs
+            : [];
+
+    if (jobs.length === 0) {
+
+        return `
+            <div class="context-kicker">Jobb</div>
+            <div class="context-heading">Lediga jobb</div>
+            <p class="context-muted">
+                Inga lediga jobb kunde visas just nu.
+            </p>
+        `;
+
+    }
+
+    const municipalities =
+        municipalityOptions(jobs);
+
+    const initialResults =
+        filteredJobs(jobs);
+
+    return `
+        <div class="context-kicker">Jobb</div>
+        <div class="context-heading">Lediga jobb</div>
+        <div class="job-filters">
+            <input
+                id="job-search"
+                class="job-search"
+                type="search"
+                placeholder="Sök jobb"
+                value="${escapeHtml(jobFilterState.query)}">
+            <select id="job-municipality" class="job-select">
+                <option value="">Alla kommuner</option>
+                ${municipalities.map(municipality => `
+                    <option
+                        value="${escapeHtml(municipality)}"
+                        ${
+                            municipality === jobFilterState.municipality
+                                ? "selected"
+                                : ""
+                        }>
+                        ${escapeHtml(municipality)}
+                    </option>
+                `).join("")}
+            </select>
+            <label class="job-checkbox">
+                <input
+                    id="job-deadline-soon"
+                    type="checkbox"
+                    ${jobFilterState.deadlineSoon ? "checked" : ""}>
+                <span>Sista ansökningsdag snart</span>
+            </label>
+        </div>
+        <div class="job-result-count" id="job-result-count">
+            ${initialResults.length} jobb
+        </div>
+        <div class="job-list" id="job-results">
+            ${
+                initialResults.length > 0
+                    ? initialResults.map(jobItemHtml).join("")
+                    : `<p class="context-muted">
+                        Inga jobb matchar filtret.
+                    </p>`
+            }
+        </div>
+    `;
+
+}
+
+async function showJobsContext() {
+
+    setContextPanel({
+        title: "Lediga jobb",
+        html: `
+            <div class="context-kicker">Jobb</div>
+            <div class="context-heading">Lediga jobb</div>
+            <p class="context-muted">
+                Laddar lediga jobb...
+            </p>
+        `
+    });
+
+    try {
+
+        const data =
+            await loadJobTechData();
+
+        setContextPanel({
+            title: "Lediga jobb",
+            html: jobContextHtml(data)
+        });
+
+        bindJobFilters(data);
+
+    } catch (error) {
+
+        setContextPanel({
+            title: "Lediga jobb",
+            html: `
+                <div class="context-kicker">Jobb</div>
+                <div class="context-heading">Lediga jobb</div>
+                <p class="context-muted">
+                    Kunde inte läsa lediga jobb just nu.
+                </p>
+            `
+        });
+
+    }
+
+}
+
+loadJobTechData();
 
 function toggleLayer(name){
 

@@ -5,19 +5,14 @@
 
 main{
 
-    max-width:1600px;
+    position:fixed;
 
-    margin:12px auto;
+    top:var(--dashboard-header-height);
+    left:0;
+    right:0;
+    bottom:0;
 
-    padding:0 12px;
-
-    display:grid;
-
-    grid-template-columns:260px 1fr 220px;
-
-    gap:16px;
-
-    align-items:start;
+    overflow:hidden;
 
 }
 
@@ -27,15 +22,18 @@ main{
 ========================================== */
 
 .left-panel,
-.map-panel,
 .right-panel,
 .news{
 
-    background:#fff;
+    background:var(--dashboard-panel-bg);
 
-    border-radius:12px;
+    border:1px solid rgba(255,255,255,.72);
 
-    box-shadow:var(--shadow);
+    border-radius:14px;
+
+    box-shadow:var(--dashboard-panel-shadow);
+
+    backdrop-filter:blur(10px);
 
 }
 
@@ -46,11 +44,19 @@ main{
 
 .left-panel{
 
-    height:430px;
+    position:absolute;
+
+    top:var(--dashboard-gap);
+    left:var(--dashboard-gap);
+
+    width:300px;
+    height:min(520px, calc(100% - 160px));
 
     padding:16px;
 
-    overflow:hidden;
+    overflow:auto;
+
+    z-index:900;
 
 }
 
@@ -61,6 +67,10 @@ main{
 
 .map-panel{
 
+    position:absolute;
+
+    inset:0;
+
     overflow:hidden;
 
 }
@@ -69,7 +79,7 @@ main{
 
     width:100%;
 
-    height:430px;
+    height:100%;
 
 }
 
@@ -80,11 +90,19 @@ main{
 
 .right-panel{
 
-    height:430px;
+    position:absolute;
+
+    top:var(--dashboard-gap);
+    right:var(--dashboard-gap);
+
+    width:320px;
+    height:min(520px, calc(100% - 160px));
 
     padding:16px;
 
     overflow:hidden;
+
+    z-index:900;
 
 }
 
@@ -103,6 +121,10 @@ main{
 }
 
 #context-content{
+
+    flex:1;
+
+    min-height:0;
 
     overflow:auto;
 
@@ -188,6 +210,155 @@ main{
 
 }
 
+.job-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.job-filters{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:8px;
+
+    margin-bottom:10px;
+
+}
+
+.job-search,
+.job-select{
+
+    width:100%;
+
+    min-height:34px;
+
+    border:1px solid #d7dde5;
+
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#1f2933;
+
+    font:inherit;
+
+    font-size:13px;
+
+    padding:7px 9px;
+
+}
+
+.job-checkbox{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#374151;
+
+    font-size:13px;
+
+    line-height:1.3;
+
+}
+
+.job-checkbox input{
+
+    width:14px;
+
+    height:14px;
+
+    margin:0;
+
+}
+
+.job-result-count{
+
+    color:#005293;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin:0 0 4px 0;
+
+}
+
+.job-item{
+
+    padding:12px 0;
+
+    border-top:1px solid #ececec;
+
+}
+
+.job-item:first-child{
+
+    border-top:none;
+
+    padding-top:0;
+
+}
+
+.job-item h3{
+
+    margin:0 0 6px 0;
+
+    font-size:15px;
+
+    line-height:1.25;
+
+}
+
+.job-meta,
+.job-deadline{
+
+    color:#555;
+
+    font-size:13px;
+
+    line-height:1.35;
+
+}
+
+.job-deadline{
+
+    margin-top:6px;
+
+}
+
+.job-link{
+
+    display:inline-flex;
+
+    margin-top:10px;
+
+    color:#005293;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+}
+
+.job-link:hover,
+.job-link:focus{
+
+    text-decoration:underline;
+
+}
+
 
 /* ==========================================
    NEWS
@@ -195,13 +366,23 @@ main{
 
 .news{
 
-    max-width:1600px;
+    position:fixed;
 
-    margin:16px auto;
+    left:50%;
+    bottom:22px;
 
-    padding:18px;
+    width:min(720px, calc(100vw - 420px));
+    max-height:150px;
 
-    min-height:220px;
+    transform:translateX(-50%);
+
+    padding:14px 18px;
+
+    min-height:0;
+
+    overflow:auto;
+
+    z-index:850;
 
 }
 

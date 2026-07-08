@@ -31,6 +31,14 @@
 
     --transition:.18s;
 
+    --dashboard-header-height:118px;
+
+    --dashboard-gap:18px;
+
+    --dashboard-panel-bg:rgba(255,255,255,.93);
+
+    --dashboard-panel-shadow:0 10px 32px rgba(15,23,42,.18);
+
 }
 
 body{
@@ -44,6 +52,8 @@ body{
     font-size:15px;
 
     line-height:1.45;
+
+    overflow:hidden;
 
 }
 
@@ -143,20 +153,6 @@ hr{
 
 footer{
 
-    max-width:1600px;
-
-    margin:20px auto;
-
-    background:white;
-
-    border-radius:var(--radius);
-
-    box-shadow:var(--shadow);
-
-    padding:18px;
-
-    text-align:center;
-
-    color:var(--muted);
+    display:none;
 
 }

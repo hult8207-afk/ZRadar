@@ -4,19 +4,47 @@
 
 header{
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    position:fixed;
 
-    padding:10px 22px;
+    top:0;
+    left:0;
+    right:0;
+
+    height:var(--dashboard-header-height);
+
+    padding:8px 18px 10px;
 
     background:#fff;
 
     box-shadow:var(--shadow);
 
-    position:relative;
+    z-index:5000;
 
-    z-index:1000;
+}
+
+.header-main{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.header-status{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex:1;
+
+    min-width:0;
 
 }
 
@@ -94,7 +122,70 @@ header{
 
 .header-right input{
 
-    width:200px;
+    width:240px;
+
+}
+
+.status-widgets{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.status-widget{
+
+    min-width:58px;
+
+    height:40px;
+
+    padding:0 10px;
+
+    border:1px solid transparent;
+
+    border-radius:10px;
+
+    background:#f7f9fc;
+
+    color:var(--text);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    font-weight:700;
+
+    transition:var(--transition);
+
+}
+
+.status-widget:hover,
+.status-widget:focus{
+
+    background:var(--primary-light);
+
+    border-color:rgba(0,82,147,.18);
+
+}
+
+.status-widget-icon{
+
+    font-size:18px;
+
+    line-height:1;
+
+}
+
+.status-widget-value{
+
+    font-size:15px;
 
 }
 

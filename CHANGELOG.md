@@ -1,3 +1,33 @@
+## Build 024.1
+
+- Added compact client-side filtering to the Lediga jobb context panel.
+- Jobs can now be filtered by text, municipality, and upcoming application deadline.
+- Added filtered result counts and an empty state when no jobs match.
+- Kept JobTech data loading on the generated JSON cache without changing the importer.
+
+## Build 024
+
+- Added an Arbetsförmedlingen JobTech importer for active jobs in Jämtlands län.
+- Generated cached regional job data under `data/jobtech/generated/jobs_23.json`.
+- Replaced the jobs status widget placeholder with the live generated job count.
+- Added a Dynamic Context Panel jobs view with title, employer, municipality, deadline, and original ad links.
+- Documented JobTech as an official external source in `docs/SOURCES.md`.
+
+## Build 023
+
+- Redesigned the header into a cleaner live status bar.
+- Added reusable status widgets with placeholder values and Dynamic Context Panel click behavior.
+- Preserved the existing weather widget behavior while moving it into the status area.
+- Kept search and live clock prominent in the fixed header.
+
+## Build 022
+
+- Converted the interface into a map-first floating dashboard layout.
+- Made the header fixed and moved the emergency ticker into the header area.
+- Expanded the map to fill the viewport below the header.
+- Converted the activity feed, Dynamic Context Panel, and news area into floating panels above the map.
+- Repositioned map controls so floating panels do not block normal map interaction.
+
 ## Build 021
 
 - Added architecture documentation covering ZRadar's long-term vision, UI rules, data flow, and roadmap.

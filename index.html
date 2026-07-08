@@ -23,6 +23,8 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
 <header>
 
+    <div class="header-main">
+
     <div class="logo-area">
 
         <img src="images/z.png" alt="ZRadar">
@@ -37,11 +39,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
     </div>
 
-    <div class="header-right">
-
-        <input
-            type="text"
-            placeholder="Sök...">
+    <div class="header-status">
 
         <div class="weather" id="weather">
 
@@ -55,6 +53,16 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
         </div>
 
+        <div class="status-widgets" id="status-widgets"></div>
+
+    </div>
+
+    <div class="header-right">
+
+        <input
+            type="text"
+            placeholder="Sök...">
+
         <div id="clock">
 
             --:--
@@ -62,6 +70,18 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
         </div>
 
     </div>
+
+    </div>
+
+    <section class="alert-bar">
+
+        <span>🚨 Trafikolycka E14 vid Brunflo</span>
+
+        <span>⚠ Gul vädervarning</span>
+
+        <span>🚓 Polisrapport uppdaterad</span>
+
+    </section>
 
 </header>
 
@@ -85,17 +105,6 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 </nav>
 
 
-<section class="alert-bar">
-
-    <span>🚨 Trafikolycka E14 vid Brunflo</span>
-
-    <span>⚠ Gul vädervarning</span>
-
-    <span>🚓 Polisrapport uppdaterad</span>
-
-</section>
-
-
 <main>
 
     <aside class="left-panel">
@@ -114,13 +123,14 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
         <div id="map"></div>
 
-        <button id="layer-toggle" title="Kartlager">
-            🗺
+        <button id="layer-toggle" title="Visa eller dölj innehåll på kartan">
+            <span aria-hidden="true">🗺</span>
+            Visa på kartan
         </button>
 
         <div id="layer-panel">
 
-            <h3>Kartlager</h3>
+            <h3>Vad vill du visa?</h3>
 
             <div id="layer-list">
 
